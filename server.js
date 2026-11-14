@@ -187,7 +187,7 @@ async function handleRequest(request, response) {
   }
 }
 
-createServer(handleRequest).listen(port, '127.0.0.1', () => {
+createServer(handleRequest).listen(port, '0.0.0.0', () => {
   console.log(`KLL sample application running at http://localhost:${port}`);
   console.log(`Admin sign-in: ${adminEmail}${process.env.ADMIN_PASSWORD ? '' : ' (sample password: KLLdemo2026!)'}`);
   console.log(`Enquiry database: ${databaseFile}`);
