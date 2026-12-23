@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'node:url';
+dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) });
+const base = 'http://127.0.0.1:5100/api/v1';
+const login = await fetch(`${base}/auth/login`, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({email:process.env.KLL_ADMIN_EMAIL,password:process.env.KLL_ADMIN_PASSWORD}) });
+assert.equal(login.status,200,'Java identity login should succeed');
+const {accessToken}=await login.json();
+const auth={authorization:`Bearer ${accessToken}`,'content-type':'application/json'};
+const anonymous=await fetch(`${base}/admin/blogs`); assert.equal(anonymous.status,401);
+const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+const unsigned=`${encode({alg:'HS256',typ:'JWT'})}.${encode({sub:'permission-negative-test',roles:['ENQUIRY_MANAGER'],iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+120})}`;
+const wrongToken=`${unsigned}.${createHmac('sha256',process.env.JWT_ACCESS_SECRET).update(unsigned).digest('base64url')}`;
+const wrong=await fetch(`${base}/admin/blogs`,{headers:{authorization:`Bearer ${wrongToken}`}}); assert.equal(wrong.status,403);
+const marker=`java-content-${Date.now()}`;
+const created=await fetch(`${base}/blogs`,{method:'POST',headers:auth,body:JSON.stringify({slug:marker,title:'Integration draft',category:'Integration',content:'private draft',status:'DRAFT'})});
+assert.equal(created.status,201,`Draft create status ${created.status}`);
+const {blog}=await created.json();
+try {
+  let publicList=await (await fetch(`${base}/blogs`)).json();
+  assert.equal(publicList.blogs.some(x=>x.id===blog.id),false,'Draft must remain private');
+  const admin=await (await fetch(`${base}/admin/blogs`,{headers:auth})).json();
+  assert.equal(admin.blogs.some(x=>x.id===blog.id),true,'Draft should be visible in admin');
+  const update=await fetch(`${base}/blogs/${blog.id}`,{method:'PATCH',headers:auth,body:JSON.stringify({status:'PUBLISHED',publishedAt:new Date().toISOString()})});
+  assert.equal(update.status,200);
+  publicList=await (await fetch(`${base}/blogs`)).json();
+  assert.equal(publicList.blogs.some(x=>x.id===blog.id),true,'Published article should be public');
+} finally { await fetch(`${base}/blogs/${blog.id}`,{method:'DELETE',headers:auth}); }
+console.log('PASS: Java Content MySQL-backed blog draft, publication, public privacy, admin authorization and delete');

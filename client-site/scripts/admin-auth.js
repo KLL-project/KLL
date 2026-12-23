@@ -1,22 +1,43 @@
-const apiBase = ['localhost', '127.0.0.1'].includes(location.hostname) ? `${location.protocol}//${location.hostname}:5500` : location.origin;
+const apiBase = ['localhost', '127.0.0.1'].includes(location.hostname) ? `${location.protocol}//${location.hostname}:5000` : location.origin;
 const apiUrl = (path) => new URL(path, apiBase).toString();
-const readApiJson = async (response) => {
-  const body = await response.text();
-  try { return JSON.parse(body); }
-  catch { throw new Error('The backend returned a page instead of JSON. Start server.js and open the app at http://localhost:5500.'); }
+const tokenKey = 'kll-admin-access';
+const refreshKey = 'kll-admin-refresh';
+const setTokens = (tokens) => { sessionStorage.setItem(tokenKey, tokens.accessToken); if (tokens.refreshToken) sessionStorage.setItem(refreshKey, tokens.refreshToken); };
+const clearTokens = () => { sessionStorage.removeItem(tokenKey); sessionStorage.removeItem(refreshKey); };
+
+async function refreshSession() {
+  const refreshToken = sessionStorage.getItem(refreshKey);
+  if (!refreshToken) return false;
+  const response = await fetch(apiUrl('/api/v1/auth/refresh'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken }) });
+  if (!response.ok) { clearTokens(); return false; }
+  setTokens(await response.json());
+  return true;
+}
+
+window.kllAdminRequest = async (path, options = {}) => {
+  const send = () => fetch(apiUrl(path), { ...options, headers: { ...(options.headers || {}), Authorization: `Bearer ${sessionStorage.getItem(tokenKey) || ''}` } });
+  let response = await send();
+  if (response.status === 401 && await refreshSession()) response = await send();
+  return response;
 };
 
 if (document.body.classList.contains('auth-required')) {
-  const response = await fetch(apiUrl('/api/session'), { credentials: 'include' });
-  const result = await readApiJson(response);
-  if (!result.authenticated) location.replace('admin-login.html');
-  else {
-    document.body.classList.remove('auth-required');
-    document.querySelector('#logout-button')?.addEventListener('click', async () => {
-      await fetch(apiUrl('/api/logout'), { method: 'POST', credentials: 'include' });
-      location.replace('admin-login.html');
-    });
+  let authenticated = Boolean(sessionStorage.getItem(tokenKey)) || await refreshSession();
+  if (authenticated) {
+    const response = await window.kllAdminRequest('/api/v1/auth/me');
+    if (!response.ok) { clearTokens(); authenticated = false; }
+    else {
+      const identity = await response.json();
+      window.kllAdminRoles = identity.roles || [];
+      window.dispatchEvent(new Event('kll-admin-ready'));
+      document.body.classList.remove('auth-required');
+      document.querySelector('#logout-button')?.addEventListener('click', async () => {
+        await fetch(apiUrl('/api/v1/auth/logout'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken: sessionStorage.getItem(refreshKey) }) });
+        clearTokens(); location.replace('admin-login.html');
+      });
+    }
   }
+  if (!authenticated) location.replace('admin-login.html');
 }
 
 document.querySelector('#login-form')?.addEventListener('submit', async (event) => {
@@ -24,13 +45,13 @@ document.querySelector('#login-form')?.addEventListener('submit', async (event) 
   const email = document.querySelector('#login-email').value.trim().toLowerCase();
   const password = document.querySelector('#login-password').value;
   const error = document.querySelector('#login-error');
-  error.textContent = '';
+  const button = document.querySelector('#login-form button[type="submit"]');
+  error.textContent = ''; button.disabled = true;
   try {
-    const response = await fetch(apiUrl('/api/login'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ email, password }) });
-    const result = await readApiJson(response);
+    const response = await fetch(apiUrl('/api/v1/auth/login'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+    const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Sign-in failed.');
-    location.replace('admin.html');
-  } catch (problem) {
-    error.textContent = problem.message || 'Could not reach the admin server. Start it and try again.';
-  }
+    setTokens(result); location.replace('admin.html');
+  } catch (problem) { error.textContent = problem.message || 'Could not reach the admin API. Please try again.'; }
+  finally { button.disabled = false; }
 });

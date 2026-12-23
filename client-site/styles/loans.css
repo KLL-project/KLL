@@ -153,7 +153,7 @@
 .loan-faq-grid summary::-webkit-details-marker{display:none}
 .loan-faq-grid summary:after{content:"⌄";position:absolute;right:0;color:#59677c}
 .loan-faq-grid details[open] summary:after{content:"⌃"}
-.loan-faq-grid details p{font-size:9px;line-height:1.45;color:var(--loan-muted);margin:8px 0 0}
+.loan-faq-grid details p{font-size:9px;line-height:1.45;color:var(--loan-muted);margin:8px 0 0;white-space:pre-line}
 .loan-cta{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-radius:8px;background:linear-gradient(105deg,#ff5b09,#f36a0c);color:#fff}
 .loan-cta .loan-eyebrow{color:#ffe2d1;margin-bottom:3px}
 .loan-cta h2{font-size:18px;margin:0 0 4px}
@@ -236,3 +236,364 @@
  .loan-testimonial-grid{grid-template-columns:1fr}
  .loan-footer-grid{grid-template-columns:1fr 1fr}
 }
+
+/* All Loans reference layout */
+.loan-landing{padding-bottom:10px;background:#fff}
+.loan-landing .loan-hero{width:min(1280px,100%);min-height:0;padding:18px max(22px,calc((100vw - 1180px)/2));grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:12px;align-items:center;background:linear-gradient(105deg,#fff8f3,#fff 68%)}
+.loan-landing .loan-hero-copy{max-width:450px;padding:2px 0}
+.loan-landing .loan-breadcrumb{margin-bottom:10px}
+.loan-landing .loan-hero-copy h1{font-size:clamp(30px,2.5vw,38px);line-height:1.04;margin-bottom:7px}
+.loan-landing .loan-hero-copy>p:not(.loan-eyebrow){font-size:10px;line-height:1.45}
+.loan-landing .loan-hero-actions{margin-top:12px}
+.loan-landing .loan-hero-actions .button{min-height:30px;padding:7px 10px;font-size:9px}
+.loan-landing .loan-hero-visual{height:220px;min-height:220px;border-radius:120px 0 0 0}
+.loan-landing .loan-hero-visual:before{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 20%)}
+.loan-landing .loan-hero-visual img{object-position:65% 15%}
+.loan-landing .loan-highlights{width:min(1180px,calc(100% - 40px));grid-template-columns:repeat(4,minmax(0,1fr));margin:0 auto;padding:7px 8px;border-radius:8px}
+.loan-landing .loan-highlight{min-height:38px;padding:4px 10px;gap:7px}
+.loan-landing .loan-highlight>svg{width:25px;height:25px;padding:5px}
+.loan-landing .loan-highlight b{font-size:8px}
+.loan-landing .loan-highlight small{font-size:7px}
+.loan-landing .loan-section{padding:15px 0 5px}
+.loan-landing .loan-section-heading{margin-bottom:9px}
+.loan-landing .loan-section-heading .loan-eyebrow{margin-bottom:2px}
+.loan-landing .loan-section-heading h2{font-size:18px}
+.loan-landing .loan-section-heading>p:last-child{margin:2px 0 0;color:var(--loan-muted);font-size:8px}
+.loan-landing .loan-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.loan-landing .all-loan-card{min-height:77px;padding:5px;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:6px;align-items:stretch;overflow:hidden}
+.loan-landing .all-loan-card>img{width:100%;height:100%;min-height:65px;max-height:83px;margin:0;object-fit:cover;object-position:center;border-radius:5px}
+.loan-landing .all-loan-card-copy{position:relative;min-width:0;padding:3px 2px 2px 23px;display:flex;flex-direction:column;align-items:flex-start}
+.loan-landing .all-loan-card .loan-product-icon{position:absolute;left:0;top:2px;width:20px;height:20px}
+.loan-landing .all-loan-card .loan-product-icon svg{width:17px;height:17px}
+.loan-landing .all-loan-card h3{margin:0 0 3px;text-align:left;font-size:8px;line-height:1.2}
+.loan-landing .all-loan-card p{margin:0 0 3px;text-align:left;font-size:6px;line-height:1.25;flex:1}
+.loan-landing .all-loan-card>a{font-size:7px;line-height:1.15}
+.loan-landing-why{width:min(1180px,calc(100% - 40px));margin:9px auto 0;padding:8px 10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-radius:8px;background:#fff4ec}
+.loan-landing-why article{min-width:0;padding:2px 8px;display:flex;align-items:center;gap:7px;border-right:1px solid #eaded8}
+.loan-landing-why article:last-child{border:0}
+.loan-landing-why article>svg{width:23px;height:23px;color:var(--loan-orange)}
+.loan-landing-why h3{margin:0 0 2px;color:var(--loan-navy);font-size:7px;line-height:1.15}
+.loan-landing-why p{margin:0;color:var(--loan-muted);font-size:6px;line-height:1.2}
+.loan-landing .loan-process-section{padding:11px 0 12px}
+.loan-landing .loan-process-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.loan-landing .loan-process-grid article{padding:0 8px}
+.loan-landing .loan-process-grid article>svg{width:28px;height:28px;margin-bottom:3px;padding:6px;background:#fff2e9;color:var(--loan-orange)}
+.loan-landing .loan-process-grid article:not(:last-child):after{top:13px;width:calc(100% - 44px);left:calc(50% + 23px)}
+.loan-landing .loan-process-grid h3{font-size:7px}
+.loan-landing .loan-process-grid p{font-size:6px}
+.loan-landing-bottom{width:min(1180px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:1fr .88fr;gap:10px;align-items:stretch}
+.loan-landing-bottom .loan-faq-section{width:auto;margin:0;padding:9px 11px;border:1px solid var(--loan-border);border-radius:8px}
+.loan-landing-bottom .loan-section-heading{margin-bottom:5px}
+.loan-landing-bottom .loan-section-heading h2{font-size:13px}
+.loan-landing-bottom .loan-section-heading .loan-eyebrow{font-size:7px}
+.loan-landing-bottom .loan-faq-grid{grid-template-columns:1fr;gap:0}
+.loan-landing-bottom .loan-faq-grid details{padding:5px 7px;margin-bottom:3px}
+.loan-landing-bottom .loan-faq-grid summary{font-size:7px}
+.loan-landing-bottom .loan-faq-grid details p{font-size:7px}
+.loan-landing-help{position:relative;min-height:170px;padding:15px;display:flex;align-items:center;overflow:hidden;border-radius:8px;background:linear-gradient(100deg,#07264a,#174579);color:#fff}
+.loan-landing-help>div{position:relative;z-index:1;width:64%;}
+.loan-landing-help>div>svg{width:28px;height:28px;margin-bottom:5px;color:var(--loan-orange)}
+.loan-landing-help h2{margin:0 0 5px;color:#fff;font-size:14px;line-height:1.15}
+.loan-landing-help p{margin:0 0 8px;color:#e0e9f5;font-size:7px;line-height:1.35}
+.loan-landing-help .button{min-height:27px;padding:6px 9px;font-size:7px}
+.loan-landing-help>img{position:absolute;right:0;top:0;width:50%;height:100%;object-fit:cover;object-position:center;border-radius:50px 0 0 50px;opacity:.95;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.loan-landing+.site-footer{margin-top:8px}
+.loan-landing+.site-footer .footer-grid{padding:17px 0 12px;gap:20px}
+.loan-landing+.site-footer .footer-grid h2{font-size:9px}
+.loan-landing+.site-footer .footer-grid p,.loan-landing+.site-footer .footer-grid a{font-size:7px;line-height:1.25}
+.loan-landing+.site-footer .footer-grid a{margin:2px 0}
+.loan-landing+.site-footer .footer-grid .brand-mark{font-size:23px}
+.loan-landing+.site-footer .footer-bottom{padding:7px 0;font-size:7px}
+@media(max-width:1000px){.loan-landing .loan-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.loan-landing .loan-hero-visual{min-height:200px;height:200px}.loan-landing .loan-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.loan-landing-why{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:5px}.loan-landing-why article:nth-child(3){border:0}}
+@media(max-width:720px){.loan-landing .loan-hero{grid-template-columns:1fr;padding:14px 15px;gap:10px}.loan-landing .loan-hero-copy h1{font-size:32px}.loan-landing .loan-hero-visual{height:auto;min-height:0;aspect-ratio:1.7;border-radius:0}.loan-landing .loan-highlights{width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr))}.loan-landing .loan-highlight:nth-child(2){border-right:0}.loan-landing .loan-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.loan-landing .all-loan-card{min-height:82px}.loan-landing-why{width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr))}.loan-landing-why article:nth-child(2n){border:0}.loan-landing .loan-process-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:13px}.loan-landing .loan-process-grid article:nth-child(3):after{display:none}.loan-landing-bottom{width:calc(100% - 28px);grid-template-columns:1fr}.loan-landing-help{min-height:145px}.loan-landing+.site-footer .footer-grid{padding:24px 0 15px}}
+@media(max-width:420px){.loan-landing .loan-product-grid{grid-template-columns:1fr}.loan-landing .all-loan-card{min-height:84px}.loan-landing-why{grid-template-columns:1fr}.loan-landing-why article{border-right:0;border-bottom:1px solid #eaded8;padding:6px 8px}.loan-landing .loan-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1051px){.loan-landing .loan-hero{padding:18px 22px}}
+@media(min-width:1051px){.loan-page:not(.loan-landing):not(.home-loan-landing) .loan-hero{padding-left:22px;padding-right:22px}}
+
+/* Compact home-loan landing page, aligned to the supplied reference. */
+.home-loan-landing{padding:0 0 8px;background:#fff}
+.home-loan-landing .home-loan-hero{width:min(1280px,100%);min-height:0;padding:12px 22px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) 250px;gap:10px;align-items:center;background:linear-gradient(105deg,#fff8f3,#fff 70%)}
+.home-loan-landing .loan-breadcrumb{margin-bottom:8px}
+.home-loan-landing .loan-hero-copy{max-width:390px}
+.home-loan-landing .loan-hero-copy h1{font-size:clamp(25px,2.2vw,34px);line-height:1.02;margin-bottom:6px;letter-spacing:-.6px}
+.home-loan-landing .loan-hero-copy>p:not(.loan-eyebrow){font-size:9px;line-height:1.4}
+.home-loan-landing .loan-hero-actions{margin-top:9px}
+.home-loan-landing .loan-hero-actions .button{min-height:28px;padding:6px 9px;font-size:8px}
+.home-loan-landing .loan-hero-visual{height:185px;min-height:185px;border-radius:115px 0 0 0}
+.home-loan-landing .loan-hero-visual:before{display:none}
+.home-loan-landing .loan-hero-visual img{object-position:center 38%}
+.home-loan-landing .home-loan-hero .loan-hero-visual:after{content:"";position:absolute;inset:0 auto auto 0;width:185px;height:185px;border-top:5px solid var(--loan-orange);border-left:5px solid var(--loan-orange);border-radius:115px 0 0 0;pointer-events:none}
+.home-loan-landing .home-loan-hero .loan-hero-visual img{object-position:68% 48%}
+.home-loan-landing:not(.home-purchase-landing):not(.construction-loan-landing) .loan-hero-copy{max-width:500px}
+.home-loan-landing:not(.home-purchase-landing):not(.construction-loan-landing) .loan-hero-copy h1{font-size:clamp(24px,1.8vw,29px)}
+.home-loan-landing .home-loan-eligibility{padding:10px;border-radius:9px}
+.home-loan-landing .home-loan-eligibility h2{font-size:12px;margin-bottom:7px}
+.home-loan-landing .home-loan-eligibility>p{display:none}
+.home-loan-landing .home-loan-eligibility .loan-eligibility-form{grid-template-columns:1fr;gap:5px}
+.home-loan-landing .home-loan-eligibility .loan-eligibility-form>label{grid-column:1}
+.home-loan-landing .home-loan-eligibility .loan-eligibility-form>label:nth-of-type(2){display:none}
+.home-loan-landing .home-loan-eligibility .loan-eligibility-form input{height:25px;font-size:8px}
+.home-loan-landing .home-loan-eligibility .loan-eligibility-form .button{padding:7px;font-size:8px}
+.home-loan-landing .home-loan-eligibility .loan-form-note{display:none}
+.home-loan-landing .home-loan-highlights{width:min(1180px,calc(100% - 40px));grid-template-columns:repeat(4,minmax(0,1fr));margin:0 auto;padding:6px;border-radius:8px}
+.home-loan-landing .home-loan-highlights .loan-highlight{min-height:34px;padding:3px 9px}
+.home-loan-landing .home-loan-highlights .loan-highlight>svg{width:24px;height:24px;padding:4px}
+.home-loan-landing .home-loan-highlights .loan-highlight b{font-size:8px}
+.home-loan-landing .home-loan-highlights .loan-highlight small{font-size:6px}
+.home-loan-why{width:min(1180px,calc(100% - 40px));margin:10px auto 0;display:grid;grid-template-columns:.42fr .58fr;gap:14px;align-items:center}
+.home-loan-why>img{width:100%;height:180px;object-fit:cover;object-position:center 48%;border-radius:7px}
+.home-loan-why h2{margin:0 0 6px;font-size:14px;color:var(--loan-navy)}
+.home-loan-why ul{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.home-loan-why li{display:flex;align-items:center;gap:5px;font-size:8px;line-height:1.25}
+.home-loan-why li svg{width:13px;height:13px;color:var(--loan-orange)}
+.home-loan-landing .home-loan-options{padding:9px 0 4px}
+.home-loan-landing .home-loan-options .loan-section-heading{margin-bottom:7px}
+.home-loan-landing .home-loan-options .loan-section-heading h2{font-size:16px}
+.home-loan-landing .home-loan-options .loan-section-heading>p:last-child{margin-top:2px;font-size:7px;color:var(--loan-muted)}
+.home-loan-option-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.home-loan-option-grid article{min-width:0;min-height:78px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:7px;padding:5px;border:1px solid var(--loan-border);border-radius:7px;background:#fff;box-shadow:0 3px 10px rgba(6,29,59,.04)}
+.home-loan-option-grid article>img{width:88px;height:66px;object-fit:cover;object-position:center;border-radius:4px}
+.home-loan-option-grid article>div{position:relative;padding:3px 2px 2px 20px;min-width:0}
+.home-loan-option-grid article>div>span{position:absolute;left:0;top:2px;color:var(--loan-orange)}
+.home-loan-option-grid article svg{width:16px;height:16px}
+.home-loan-option-grid h3{font-size:8px;line-height:1.2;margin:0 0 3px;color:var(--loan-navy)}
+.home-loan-option-grid p{font-size:6px;line-height:1.25;margin:0 0 4px;color:var(--loan-muted)}
+.home-loan-option-grid a{font-size:7px;font-weight:800;color:var(--loan-orange)}
+.home-loan-info{width:min(1180px,calc(100% - 40px));margin:7px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.home-loan-info article{padding:7px 10px;border-radius:7px;background:#fff5ed}
+.home-loan-info h2{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:10px;color:var(--loan-navy)}
+.home-loan-info h2 svg{width:14px;height:14px;color:var(--loan-orange)}
+.home-loan-info ul{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.home-loan-info li{display:flex;align-items:center;gap:5px;font-size:7px;line-height:1.2;color:#344258}
+.home-loan-info li svg{width:11px;height:11px;color:var(--loan-orange)}
+.home-loan-landing .home-loan-process{padding:9px 0}
+.home-loan-landing .home-loan-process .loan-section-heading{margin-bottom:4px}
+.home-loan-landing .home-loan-process .loan-section-heading h2{font-size:15px}
+.home-loan-landing .home-loan-process .loan-process-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:5px;padding:5px;border-radius:7px;background:#fff5ed}
+.home-loan-landing .home-loan-process .loan-process-grid article{padding:0 6px}
+.home-loan-landing .home-loan-process .loan-process-grid article>svg{width:23px;height:23px;padding:4px;margin-bottom:2px;background:var(--loan-orange);color:#fff}
+.home-loan-landing .home-loan-process .loan-process-grid article:not(:last-child):after{top:11px;width:calc(100% - 35px);left:calc(50% + 18px)}
+.home-loan-landing .home-loan-process .loan-process-grid h3{font-size:7px}
+.home-loan-landing .home-loan-process .loan-process-grid p{font-size:6px}
+.home-loan-bottom{width:min(1180px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:1fr .95fr;gap:9px}
+.home-loan-bottom .loan-faq-section{width:auto;margin:0;padding:7px 9px;border:1px solid var(--loan-border);border-radius:7px}
+.home-loan-bottom .loan-faq-section .loan-section-heading{margin-bottom:4px}
+.home-loan-bottom .loan-faq-section .loan-section-heading h2{font-size:11px}
+.home-loan-bottom .loan-faq-section .loan-section-heading .loan-eyebrow{font-size:6px;margin-bottom:1px}
+.home-loan-bottom .loan-faq-grid{grid-template-columns:1fr;gap:2px}
+.home-loan-bottom .loan-faq-grid details{padding:4px 6px;margin:0}
+.home-loan-bottom .loan-faq-grid summary{font-size:6px}
+.home-loan-bottom .loan-faq-grid details p{font-size:7px}
+.home-loan-bottom .loan-landing-help{min-height:150px}
+.home-loan-bottom .loan-landing-help h2{font-size:13px}
+.home-loan-bottom .loan-landing-help p{font-size:7px}
+.home-loan-landing+.site-footer{margin-top:7px}
+@media(max-width:950px){.home-loan-landing .home-loan-hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);padding:12px 18px}.home-loan-landing .home-loan-eligibility{grid-column:2;grid-row:1;justify-self:end;width:min(230px,90%);margin:8px}.home-loan-landing .loan-hero-visual{grid-column:2;grid-row:1}.home-loan-landing .loan-hero-copy{grid-row:1}.home-loan-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.home-loan-landing .home-loan-hero{grid-template-columns:1fr;padding:12px 14px}.home-loan-landing .loan-hero-copy{grid-row:auto}.home-loan-landing .loan-hero-visual{grid-column:1;grid-row:auto;height:auto;min-height:0;aspect-ratio:1.65;border-radius:0}.home-loan-landing .home-loan-eligibility{grid-column:1;grid-row:auto;width:100%;justify-self:stretch;margin:0}.home-loan-landing .home-loan-eligibility .loan-eligibility-form{grid-template-columns:1fr 1fr}.home-loan-landing .home-loan-eligibility .loan-eligibility-form>label:nth-of-type(2){display:grid}.home-loan-landing .home-loan-eligibility .loan-eligibility-form>label:last-of-type{grid-column:1/-1}.home-loan-landing .home-loan-highlights{width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr))}.home-loan-why,.home-loan-info,.home-loan-bottom{width:calc(100% - 28px);grid-template-columns:1fr}.home-loan-why>img{height:auto;aspect-ratio:2.2;object-position:center}.home-loan-option-grid{grid-template-columns:1fr}.home-loan-landing .home-loan-process .loan-process-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.home-loan-landing .home-loan-process .loan-process-grid article:nth-child(2):after,.home-loan-landing .home-loan-process .loan-process-grid article:nth-child(4):after{display:none}}
+.home-purchase-benefits{width:min(1180px,calc(100% - 40px));margin:6px auto 0}
+.home-purchase-benefits>h2{position:relative;margin:0 0 6px;text-align:center;color:var(--loan-navy);font-size:14px}
+.home-purchase-benefits>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.home-purchase-benefits article{min-width:0;padding:7px;border:1px solid var(--loan-border);border-radius:7px;background:#fff;box-shadow:0 3px 9px rgba(6,29,59,.04)}
+.home-purchase-benefits article>svg{width:19px;height:19px;margin-bottom:3px;color:var(--loan-orange)}
+.home-purchase-benefits h3{margin:0 0 2px;font-size:7px;line-height:1.15;color:var(--loan-navy)}
+.home-purchase-benefits p{margin:0;font-size:6px;line-height:1.25;color:var(--loan-muted)}
+.home-purchase-landing .loan-hero-copy{max-width:500px}
+.home-purchase-landing .loan-hero-copy h1{font-size:clamp(24px,1.8vw,29px);line-height:1.03}
+.home-purchase-landing .home-loan-hero .loan-hero-visual{height:250px;min-height:250px}
+.home-purchase-landing .home-loan-hero .loan-hero-visual img{object-position:68% 50%}
+.home-purchase-landing .home-loan-why>img{height:210px;object-position:center 50%}
+.home-loan-landing+.site-footer .footer-grid{padding:17px 0 12px;gap:20px}
+.home-loan-landing+.site-footer .footer-grid h2{font-size:9px}
+.home-loan-landing+.site-footer .footer-grid p,.home-loan-landing+.site-footer .footer-grid a{font-size:7px;line-height:1.25}
+.home-loan-landing+.site-footer .footer-grid a{margin:2px 0}
+.home-loan-landing+.site-footer .footer-grid .brand-mark{font-size:23px}
+.home-loan-landing+.site-footer .footer-bottom{padding:7px 0;font-size:7px}
+@media(max-width:650px){.home-purchase-benefits{width:calc(100% - 28px)}.home-purchase-benefits>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.home-purchase-landing .home-loan-hero .loan-hero-visual{height:auto;min-height:0;aspect-ratio:1.65}}
+.construction-loan-landing .home-loan-hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) 245px}
+.construction-loan-landing .loan-hero-copy{max-width:420px}
+.construction-loan-landing .loan-hero-copy h1{font-size:clamp(24px,1.9vw,30px)}
+.construction-loan-landing .home-loan-hero .loan-hero-visual{height:250px;min-height:250px}
+.construction-loan-landing .home-loan-hero .loan-hero-visual img{object-position:center 50%}
+.construction-loan-landing .construction-highlights{grid-template-columns:repeat(5,minmax(0,1fr))}
+.construction-loan-landing .construction-highlights .loan-highlight{padding:3px 7px}
+.construction-loan-landing .construction-highlights .loan-highlight b{font-size:7px}
+.construction-loan-landing .construction-highlights .loan-highlight small{font-size:6px}
+.construction-loan-landing .construction-why{margin-top:9px}
+.construction-loan-landing .construction-why{grid-template-columns:.42fr .58fr}
+.construction-loan-landing .construction-why>img{height:210px;object-position:center 50%}
+.construction-loan-landing .construction-options{padding:8px 0 3px}
+.construction-loan-landing .construction-options .loan-section-heading{margin-bottom:6px}
+.construction-loan-landing .construction-options .loan-section-heading h2{font-size:15px}
+.construction-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.construction-option-grid article{min-width:0;min-height:78px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;padding:5px;border:1px solid var(--loan-border);border-radius:7px;background:#fff;box-shadow:0 3px 9px rgba(6,29,59,.04)}
+.construction-option-grid article>img{width:100px;height:72px;object-fit:cover;object-position:center;border-radius:4px}
+.construction-option-grid article>div{position:relative;min-width:0;padding:3px 2px 2px 23px}
+.construction-option-grid article>div>span{position:absolute;left:0;top:2px;color:var(--loan-orange)}
+.construction-option-grid article svg{width:18px;height:18px}
+.construction-option-grid h3{font-size:8px;line-height:1.2;margin:0 0 3px;color:var(--loan-navy)}
+.construction-option-grid p{font-size:6px;line-height:1.25;margin:0 0 4px;color:var(--loan-muted)}
+.construction-option-grid a{font-size:7px;font-weight:800;color:var(--loan-orange)}
+.construction-loan-landing .construction-info{margin-top:6px}
+.construction-loan-landing .construction-info article{padding:6px 9px}
+.construction-loan-landing .construction-info li{font-size:6px}
+.construction-loan-landing .home-loan-process .loan-process-grid article{padding:0 4px}
+.construction-loan-landing .home-loan-process .loan-process-grid h3{font-size:6px}
+.construction-loan-landing .home-loan-process .loan-process-grid p{font-size:5px}
+@media(max-width:950px){.construction-loan-landing .home-loan-hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.construction-loan-landing .construction-highlights{grid-template-columns:repeat(3,minmax(0,1fr))}.construction-option-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.construction-loan-landing .home-loan-hero{grid-template-columns:1fr;padding:12px 14px}.construction-loan-landing .home-loan-hero .loan-hero-visual{height:auto;min-height:0;aspect-ratio:1.65}.construction-loan-landing .construction-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}.construction-loan-landing .construction-why{grid-template-columns:1fr}.construction-loan-landing .construction-why>img{height:auto;aspect-ratio:1.9}.construction-option-grid{grid-template-columns:1fr}.construction-option-grid article{grid-template-columns:100px minmax(0,1fr)}.construction-loan-landing .home-loan-process .loan-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Top-up landing layout: wide illustration, clean form placement, no arch. */
+.topup-landing{padding:0 0 8px;background:#fff}
+.topup-landing .topup-hero{width:min(1280px,100%);min-height:0;margin:0 auto;padding:16px 22px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:center;background:linear-gradient(105deg,#fff8f3,#fff 65%)}
+.topup-landing .loan-breadcrumb{margin-bottom:8px}
+.topup-landing .loan-hero-copy{max-width:490px}
+.topup-landing .loan-hero-copy h1{font-size:clamp(27px,2.25vw,35px);line-height:1.03;margin-bottom:8px}
+.topup-landing .loan-hero-copy>p:not(.loan-eyebrow){font-size:10px;line-height:1.45}
+.topup-landing .loan-hero-actions{margin-top:10px}
+.topup-landing .loan-hero-actions .button{min-height:29px;padding:7px 10px;font-size:8px}
+.topup-landing .topup-visual{height:310px;min-height:310px;position:relative;overflow:visible;border-radius:0;background:#f1f5f8}
+.topup-landing .topup-visual:before{display:none}
+.topup-landing .topup-visual>img{object-fit:cover;object-position:center 58%}
+.topup-landing .topup-eligibility{position:absolute;z-index:2;top:12px;right:12px;width:275px;max-width:calc(100% - 24px);padding:11px 10px;border-radius:8px;box-shadow:0 8px 24px rgba(6,29,59,.15)}
+.topup-landing .topup-eligibility h2{font-size:12px;margin-bottom:7px}
+.topup-landing .topup-eligibility>p{display:none}
+.topup-landing .topup-eligibility .loan-eligibility-form{grid-template-columns:1fr 1fr;gap:5px 6px}
+.topup-landing .topup-eligibility .loan-eligibility-form>label{grid-column:auto;font-size:7px}
+.topup-landing .topup-eligibility .loan-eligibility-form>label:nth-of-type(1),.topup-landing .topup-eligibility .loan-eligibility-form>label:nth-of-type(2),.topup-landing .topup-eligibility .loan-eligibility-form>label:last-of-type{grid-column:1/-1}
+.topup-landing .topup-eligibility .loan-eligibility-form input,.topup-landing .topup-eligibility .loan-eligibility-form select{height:24px;padding:4px 6px;font-size:8px}
+.topup-landing .topup-eligibility .loan-eligibility-form .button{padding:7px;font-size:8px}
+.topup-landing .topup-eligibility .loan-form-note{display:none}
+.topup-landing .topup-highlights{width:min(1180px,calc(100% - 40px));grid-template-columns:repeat(5,minmax(0,1fr));margin:0 auto;padding:6px 7px;border-radius:8px}
+.topup-landing .topup-highlights .loan-highlight{min-height:34px;padding:3px 7px;gap:6px}
+.topup-landing .topup-highlights .loan-highlight>svg{width:23px;height:23px;padding:4px}
+.topup-landing .topup-highlights .loan-highlight b{font-size:7px}
+.topup-landing .topup-highlights .loan-highlight small{font-size:6px}
+.topup-why{width:min(1180px,calc(100% - 40px));margin:9px auto 0;display:grid;grid-template-columns:.42fr .58fr;gap:12px;align-items:center}
+.topup-why>img{width:100%;height:145px;object-fit:cover;object-position:center 48%;border-radius:7px}
+.topup-why h2{margin:0 0 5px;color:var(--loan-navy);font-size:14px}
+.topup-why p{margin:0;color:#344258;font-size:8px;line-height:1.4}
+.topup-benefits{width:min(1180px,calc(100% - 40px));margin:7px auto 0}
+.topup-benefits .loan-section-heading{margin-bottom:5px}
+.topup-benefits .loan-section-heading h2{font-size:14px}
+.topup-benefits>div:last-child{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.topup-benefits article{min-width:0;min-height:72px;padding:7px;border:1px solid var(--loan-border);border-radius:7px;background:#fff;box-shadow:0 3px 9px rgba(6,29,59,.04)}
+.topup-benefits article>svg{width:19px;height:19px;margin-bottom:3px;color:var(--loan-orange)}
+.topup-benefits h3{margin:0 0 3px;color:var(--loan-navy);font-size:7px;line-height:1.15}
+.topup-benefits p{margin:0;color:var(--loan-muted);font-size:6px;line-height:1.25}
+.topup-landing .topup-info{margin-top:6px}
+.topup-landing .topup-info article{padding:6px 9px}
+.topup-landing .topup-info li{font-size:6px}
+.topup-landing .topup-process{padding:8px 0}
+.topup-landing .topup-process .loan-section-heading{margin-bottom:4px}
+.topup-landing .topup-process .loan-section-heading h2{font-size:14px}
+.topup-landing .topup-process .loan-process-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:4px;padding:5px;border-radius:7px;background:#fff5ed}
+.topup-landing .topup-process .loan-process-grid article{padding:0 4px}
+.topup-landing .topup-process .loan-process-grid article>svg{width:22px;height:22px;margin-bottom:2px;padding:4px;background:var(--loan-orange);color:white}
+.topup-landing .topup-process .loan-process-grid article:not(:last-child):after{top:10px;width:calc(100% - 34px);left:calc(50% + 18px)}
+.topup-landing .topup-process .loan-process-grid h3{font-size:6px}
+.topup-landing .topup-process .loan-process-grid p{font-size:5px}
+.topup-bottom{width:min(1180px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:1fr .95fr;gap:9px}
+.topup-bottom .loan-faq-section{width:auto;margin:0;padding:7px 9px;border:1px solid var(--loan-border);border-radius:7px}
+.topup-bottom .loan-faq-section .loan-section-heading{margin-bottom:4px}
+.topup-bottom .loan-faq-section .loan-section-heading h2{font-size:11px}
+.topup-bottom .loan-faq-section .loan-section-heading .loan-eyebrow{font-size:6px;margin-bottom:1px}
+.topup-bottom .loan-faq-grid{grid-template-columns:1fr;gap:2px}
+.topup-bottom .loan-faq-grid details{padding:4px 6px;margin:0}
+.topup-bottom .loan-faq-grid summary{font-size:6px}
+.topup-bottom .loan-faq-grid details p{font-size:7px}
+.topup-bottom .loan-landing-help{min-height:145px}
+.topup-bottom .loan-landing-help h2{font-size:13px}
+.topup-bottom .loan-landing-help p{font-size:7px}
+.topup-landing+.site-footer{margin-top:7px}
+.topup-landing+.site-footer .footer-grid{padding:17px 0 12px;gap:20px}
+.topup-landing+.site-footer .footer-grid h2{font-size:9px}
+.topup-landing+.site-footer .footer-grid p,.topup-landing+.site-footer .footer-grid a{font-size:7px;line-height:1.25}
+.topup-landing+.site-footer .footer-grid a{margin:2px 0}
+.topup-landing+.site-footer .footer-grid .brand-mark{font-size:23px}
+.topup-landing+.site-footer .footer-bottom{padding:7px 0;font-size:7px}
+@media(max-width:950px){.topup-landing .topup-hero{grid-template-columns:1fr 1fr;padding:12px 18px}.topup-landing .topup-visual{height:310px;min-height:310px}.topup-landing .topup-highlights{grid-template-columns:repeat(3,minmax(0,1fr))}.topup-benefits>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.topup-landing .topup-hero{grid-template-columns:1fr;padding:12px 14px}.topup-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.3}.topup-landing .topup-eligibility{position:relative;top:auto;right:auto;width:100%;max-width:none;margin-top:8px}.topup-landing .topup-highlights{width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr))}.topup-why,.topup-landing .topup-info,.topup-bottom{width:calc(100% - 28px);grid-template-columns:1fr}.topup-why>img{height:auto;aspect-ratio:1.8}.topup-benefits{width:calc(100% - 28px)}.topup-benefits>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}.topup-landing .topup-process .loan-process-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.topup-landing .topup-process .loan-process-grid article:nth-child(2):after,.topup-landing .topup-process .loan-process-grid article:nth-child(4):after{display:none}}
+.under-construction-landing .topup-visual{height:350px;min-height:350px}
+.under-construction-landing .topup-visual>img{object-position:center 55%}
+.under-construction-landing .under-construction-why>img{height:180px;object-position:center}
+.under-construction-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+.commercial-mortgage-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.commercial-mortgage-landing .topup-visual:before{display:none}
+.commercial-mortgage-landing .topup-visual>img{object-position:center 52%}
+.commercial-mortgage-landing .commercial-mortgage-why>img{height:180px;object-position:center 52%;border-radius:0}
+.commercial-mortgage-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.commercial-mortgage-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.commercial-mortgage-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.commercial-mortgage-landing .commercial-mortgage-why>img{height:auto;aspect-ratio:1.8}}
+.mortgage-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.mortgage-landing .topup-visual:before{display:none}
+.mortgage-landing .topup-visual>img{object-position:center 54%}
+.mortgage-landing .mortgage-why>img{height:180px;object-position:center 52%;border-radius:0}
+.mortgage-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.mortgage-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.mortgage-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.mortgage-landing .mortgage-why>img{height:auto;aspect-ratio:1.8}}
+.business-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.business-landing .topup-visual:before{display:none}
+.business-landing .topup-visual>img{object-position:center 52%}
+.business-landing .business-why>img{height:180px;object-position:center 52%;border-radius:0}
+.business-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.business-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.business-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.business-landing .business-why>img{height:auto;aspect-ratio:1.8}}
+.residential-mortgage-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.residential-mortgage-landing .topup-visual:before{display:none}
+.residential-mortgage-landing .topup-visual>img{object-position:center 52%}
+.residential-mortgage-landing .residential-mortgage-why>img{height:180px;object-position:center 52%;border-radius:0}
+.residential-mortgage-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.residential-mortgage-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.residential-mortgage-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.residential-mortgage-landing .residential-mortgage-why>img{height:auto;aspect-ratio:1.8}}
+.personal-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.personal-landing .topup-visual:before{display:none}
+.personal-landing .topup-visual>img{object-position:center 50%}
+.personal-landing .personal-why>img{height:180px;object-position:center 52%;border-radius:0}
+.personal-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.personal-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.personal-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.personal-landing .personal-why>img{height:auto;aspect-ratio:1.8}}
+.professional-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.professional-landing .topup-visual:before{display:none}
+.professional-landing .topup-visual>img{object-position:center 52%}
+.professional-landing .professional-why>img{height:180px;object-position:center 52%;border-radius:0}
+.professional-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.professional-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.professional-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.professional-landing .professional-why>img{height:auto;aspect-ratio:1.8}}
+.doctor-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.doctor-landing .topup-visual:before{display:none}
+.doctor-landing .topup-visual>img{object-position:center 50%}
+.doctor-landing .doctor-why>img{height:180px;object-position:center 52%;border-radius:0}
+.doctor-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.doctor-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.doctor-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.doctor-landing .doctor-why>img{height:auto;aspect-ratio:1.8}}
+.ca-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.ca-landing .topup-visual:before{display:none}
+.ca-landing .topup-visual>img{object-position:center 50%}
+.ca-landing .ca-why>img{height:180px;object-position:center 52%;border-radius:0}
+.ca-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.ca-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.ca-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.ca-landing .ca-why>img{height:auto;aspect-ratio:1.8}}
+.plot-mortgage-landing .topup-visual{height:350px;min-height:350px;border-radius:0}
+.plot-mortgage-landing .topup-visual:before{display:none}
+.plot-mortgage-landing .topup-visual>img{object-position:center 50%}
+.plot-mortgage-landing .plot-mortgage-why>img{height:180px;object-position:center 52%;border-radius:0}
+.plot-mortgage-landing .loan-landing-help>img{border-radius:0;mask-image:none}
+@media(max-width:950px){.plot-mortgage-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.plot-mortgage-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.plot-mortgage-landing .plot-mortgage-why>img{height:auto;aspect-ratio:1.8}}
+/* All loan hero forms occupy a dedicated column beside the photo. */
+.topup-landing .loan-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1.05fr) 275px;gap:13px;align-items:center}
+.topup-landing .topup-visual{height:330px;min-height:330px;overflow:hidden;border-radius:0}
+.topup-landing .topup-visual>img{position:relative;inset:auto;width:100%;height:100%;object-fit:cover;object-position:center}
+.topup-landing .topup-eligibility{position:relative;inset:auto;align-self:center;width:100%;max-width:none;margin:0;padding:12px;border-radius:8px}
+@media(max-width:950px){.topup-landing .loan-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px 18px}.topup-landing .topup-visual{height:270px;min-height:270px}.topup-landing .topup-eligibility{grid-column:1/-1;width:min(100%,560px);justify-self:center}}
+@media(max-width:650px){.topup-landing .loan-hero{grid-template-columns:1fr;padding:12px 14px}.topup-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.55}.topup-landing .topup-eligibility{grid-column:auto;width:100%;justify-self:stretch}.topup-landing .loan-eligibility-form{grid-template-columns:1fr 1fr}}
+@media(max-width:950px){.loan-page:not(.topup-landing) .loan-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px 18px}.loan-page:not(.topup-landing) .loan-hero>.loan-eligibility{grid-column:1/-1;width:min(100%,560px);justify-self:center}.loan-page:not(.topup-landing) .loan-hero-visual{height:260px;min-height:260px}}
+@media(max-width:650px){.loan-page:not(.topup-landing) .loan-hero{grid-template-columns:1fr;padding:15px 14px}.loan-page:not(.topup-landing) .loan-hero>.loan-eligibility{grid-column:auto;width:100%;max-width:560px}.loan-page:not(.topup-landing) .loan-hero-visual{height:auto;min-height:0;aspect-ratio:1.55}}
+@media(max-width:950px){body .loan-page:not(.topup-landing) .loan-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body .loan-page:not(.topup-landing) .loan-hero-copy,body .loan-page:not(.topup-landing) .loan-hero-visual,body .loan-page:not(.topup-landing) .loan-hero>.loan-eligibility{grid-row:auto}body .loan-page:not(.topup-landing) .loan-hero-visual{grid-column:auto}body .loan-page:not(.topup-landing) .loan-hero>.loan-eligibility{grid-column:1/-1}}
+@media(max-width:650px){body .loan-page:not(.topup-landing) .loan-hero{grid-template-columns:1fr}body .loan-page:not(.topup-landing) .loan-hero>.loan-eligibility{grid-column:auto}}
+@media(max-width:950px){.under-construction-landing .topup-visual{height:350px;min-height:350px}}
+@media(max-width:650px){.under-construction-landing .topup-visual{height:auto;min-height:0;aspect-ratio:1.2}.under-construction-landing .under-construction-why>img{height:auto;aspect-ratio:1.8}}
+.loan-page .loan-hero-visual{border-radius:0!important}
+.loan-page .loan-hero-visual:after{display:none!important}
+.loan-page .loan-breadcrumb{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px}

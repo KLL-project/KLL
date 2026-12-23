@@ -78,3 +78,86 @@
 @media(max-width:1000px){.contact-hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:290px}.contact-hero-copy{padding-right:18px}.contact-hero-image{min-height:290px}.contact-info-card{padding:8px 10px;gap:8px}.contact-info-card>svg{width:25px;height:25px}.contact-info-card b{font-size:10px}.contact-cta{grid-template-columns:90px minmax(0,1fr) auto;padding:15px}.contact-cta-actions{gap:6px}.contact-cta-actions a{padding:0 9px}}
 @media(max-width:720px){.contact-shell,.contact-info-grid{width:calc(100% - 30px)}.contact-hero-grid{grid-template-columns:1fr;min-height:0}.contact-hero-copy{width:calc(100% - 30px);margin:0 auto;padding:27px 0 22px}.contact-hero h1{font-size:34px}.contact-hero-description{font-size:12px}.contact-promises{margin-top:17px;gap:7px}.contact-promises>div{gap:5px}.contact-promises svg{width:23px;height:23px}.contact-promises span{font-size:8px}.contact-hero-image{min-height:0;max-height:none;height:auto;aspect-ratio:1.7;object-position:center 53%}.contact-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-9px;padding:7px}.contact-info-card{min-height:72px;padding:8px;border-right:0;border-bottom:1px solid #edf0f4}.contact-info-card:nth-child(odd){border-right:1px solid #edf0f4}.contact-info-card:nth-last-child(-n+2){border-bottom:0}.contact-info-card>svg{width:25px;height:25px}.contact-info-card strong{font-size:9px}.contact-info-card b{font-size:10px}.contact-info-card small{font-size:8px}.contact-message-location{margin-top:13px;grid-template-columns:1fr;gap:11px}.contact-panel{padding:15px}.contact-map{min-height:250px}.contact-map-card{right:5%;width:min(280px,70%)}.contact-offices{margin-top:19px}.contact-office-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-office-card{min-height:120px;padding:11px 9px;gap:7px}.contact-office-card h3{font-size:9px}.contact-office-card p{font-size:8px}.contact-benefits{margin-top:20px}.contact-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:5px}.contact-benefit-card{min-height:72px;padding:8px 10px;border-right:0}.contact-benefit-card:nth-child(odd){border-right:1px solid #e6e9ed}.contact-benefit-card>svg{width:27px;height:27px}.contact-benefit-card h3{font-size:9px}.contact-benefit-card p{font-size:8px}.contact-cta{margin-top:16px;padding:18px;grid-template-columns:58px minmax(0,1fr);gap:11px}.contact-cta-illustration{height:54px}.contact-cta-illustration svg{width:48px;height:48px}.contact-cta-copy h2{font-size:16px}.contact-cta-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.contact-cta-actions a{min-height:38px;padding:0 7px;font-size:9px}.contact-page+.site-footer{margin-top:18px}}
 @media(max-width:430px){.contact-hero h1{font-size:30px}.contact-promises{gap:3px}.contact-promises span{font-size:7px}.contact-promises svg{width:20px;height:20px}.contact-info-card{gap:6px;padding:7px 5px}.contact-info-card>svg{width:22px;height:22px}.contact-form-row{grid-template-columns:1fr;gap:9px}.contact-form input,.contact-form select{min-height:40px}.contact-office-grid{grid-template-columns:1fr}.contact-office-card{min-height:0}.contact-office-card p{font-size:9px}.contact-benefit-card{padding:8px 6px;gap:7px}.contact-benefit-card>svg{width:23px;height:23px}.contact-benefit-card h3{font-size:8px}.contact-benefit-card p{font-size:8px}.contact-cta{grid-template-columns:44px minmax(0,1fr);padding:15px}.contact-cta-illustration svg{width:38px;height:38px}}
+/* Compact, reference-aligned contact layout. */
+.contact-page{--contact-orange:#ff5a00;--contact-orange-dark:#e94d00;--contact-navy:#071d3b;background:#fff;padding-bottom:10px}
+.contact-shell,.contact-info-grid{width:min(1200px,calc(100% - 48px))}
+.contact-hero-grid{width:min(1320px,calc(100% - 48px));min-height:0;margin:0 auto;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);background:linear-gradient(105deg,#fff7f1,#fff 75%);border-radius:0 0 12px 12px}
+.contact-hero-copy{width:auto;margin-left:0;padding:13px 20px 16px 0}
+.contact-eyebrow{margin-bottom:5px}
+.contact-hero h1{margin-bottom:7px;font-size:clamp(29px,2.6vw,37px);line-height:1.08}
+.contact-hero-description{max-width:430px;font-size:10px;line-height:1.48}
+.contact-promises{margin-top:12px;gap:7px}
+.contact-promises>div{gap:5px}
+.contact-promises svg{width:22px;height:22px}
+.contact-promises span{font-size:8px}
+.contact-hero-image{height:210px;min-height:0;max-height:none;object-position:center 50%;border-radius:0 0 0 82px}
+.contact-info-grid{min-height:58px;margin-top:5px;padding:5px 7px;border-radius:9px;box-shadow:0 4px 13px rgba(12,26,53,.07)}
+.contact-info-card{padding:5px 12px;gap:9px}
+.contact-info-card>svg{width:25px;height:25px}
+.contact-info-card strong{font-size:9px}
+.contact-info-card b{font-size:9px}
+.contact-info-card small{font-size:8px}
+.contact-message-location{margin-top:10px;gap:10px}
+.contact-panel{padding:11px 13px;border-radius:9px;box-shadow:0 3px 11px rgba(12,26,53,.045)}
+.contact-panel h2{margin-bottom:3px;font-size:14px}
+.contact-panel-intro{margin-bottom:8px;font-size:8px}
+.contact-form{gap:5px}
+.contact-form-row{gap:7px}
+.contact-form input,.contact-form select,.contact-form textarea{min-height:27px;padding:5px 8px;border-radius:5px;font-size:8px}
+.contact-form textarea{min-height:45px}
+.contact-form .form-status{font-size:9px}
+.contact-submit{width:58%;min-height:27px;padding:5px 10px;font-size:9px}
+.contact-privacy{font-size:7px}
+.contact-privacy svg{width:12px;height:12px}
+.contact-map{min-height:145px;margin-top:6px;border-radius:6px}
+.contact-map-card{right:4%;width:min(190px,50%);padding:8px 9px;border-radius:6px}
+.contact-map-card strong{font-size:8px}
+.contact-map-card p{margin:3px 0;font-size:7px;line-height:1.4}
+.contact-map-card a{font-size:7px}
+.contact-offices{margin-top:11px}
+.contact-offices>h2,.contact-benefits>h2{margin-bottom:7px;font-size:14px}
+.contact-office-grid{gap:7px}
+.contact-office-card{min-height:76px;padding:8px 9px;gap:6px;border-radius:7px;background:#fff7f1;box-shadow:none}
+.contact-office-card>svg{width:17px;height:17px}
+.contact-office-card h3{margin:0 0 3px;font-size:8px}
+.contact-office-card p{margin-bottom:3px;font-size:7px;line-height:1.33}
+.contact-office-card a{font-size:7px}
+.contact-office-card a svg{width:11px;height:11px}
+.contact-benefits{margin-top:11px}
+.contact-benefits>h2{margin-bottom:7px}
+.contact-benefit-grid{gap:7px}
+.contact-benefit-card{min-height:54px;padding:6px 10px;gap:8px;border:1px solid #edf0f4;border-radius:7px;box-shadow:0 2px 7px rgba(12,26,53,.03)}
+.contact-benefit-card>svg{width:25px;height:25px}
+.contact-benefit-card h3{margin-bottom:2px;font-size:8px}
+.contact-benefit-card p{font-size:7px;line-height:1.32}
+.contact-cta{min-height:58px;margin-top:10px;padding:8px 14px;grid-template-columns:55px minmax(0,1fr) auto;gap:9px;border-radius:8px;background:var(--contact-navy)}
+.contact-cta-illustration{height:40px}
+.contact-cta-illustration svg{width:38px;height:38px;color:var(--contact-orange)}
+.contact-cta-copy h2{margin-bottom:1px;font-size:13px}
+.contact-cta-copy p{font-size:8px}
+.contact-cta-actions{gap:7px}
+.contact-cta-actions a{min-height:27px;padding:0 9px;font-size:8px}
+.contact-page+.site-footer{margin-top:10px}
+@media(min-width:1500px){.contact-hero-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}.contact-hero-copy{margin-left:0}.contact-hero-image{height:225px;max-height:none}}
+@media(max-width:1000px){.contact-hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.contact-hero-copy{padding-right:14px}.contact-hero-image{height:220px;min-height:0}.contact-info-card{padding:5px 7px;gap:6px}.contact-info-card>svg{width:22px;height:22px}.contact-info-card b{font-size:8px}.contact-map-card{width:54%}.contact-cta{grid-template-columns:42px minmax(0,1fr) auto;padding:8px}}
+@media(max-width:720px){.contact-shell,.contact-info-grid{width:calc(100% - 30px)}.contact-hero-grid{width:100%;grid-template-columns:1fr;border-radius:0}.contact-hero-copy{width:calc(100% - 30px);margin:auto;padding:13px 0 14px}.contact-hero h1{font-size:32px}.contact-hero-description{font-size:11px}.contact-promises{margin-top:10px}.contact-hero-image{height:auto;min-height:0;max-height:none;aspect-ratio:1.72;border-radius:0;object-position:center 48%}.contact-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:5px;padding:6px}.contact-info-card{min-height:52px;padding:6px;border-right:0;border-bottom:1px solid #edf0f4}.contact-info-card:nth-child(odd){border-right:1px solid #edf0f4}.contact-info-card:nth-last-child(-n+2){border-bottom:0}.contact-info-card>svg{width:23px;height:23px}.contact-info-card b{font-size:9px}.contact-message-location{margin-top:10px;grid-template-columns:1fr;gap:9px}.contact-panel{padding:11px}.contact-form{gap:6px}.contact-form input,.contact-form select,.contact-form textarea{min-height:36px;font-size:10px}.contact-form textarea{min-height:65px}.contact-map{min-height:210px}.contact-map-card{right:4%;width:min(220px,55%)}.contact-office-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-office-card{min-height:76px}.contact-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-benefit-card{min-height:58px}.contact-cta{grid-template-columns:42px minmax(0,1fr);padding:11px}.contact-cta-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.contact-cta-actions a{min-height:34px;font-size:9px}}
+@media(max-width:430px){.contact-hero h1{font-size:29px}.contact-form-row{grid-template-columns:1fr;gap:6px}.contact-office-grid{grid-template-columns:1fr}.contact-office-card{min-height:0}.contact-cta-actions{grid-template-columns:1fr 1fr}}
+/* The rendered section is .contact-hero-grid; keep its heading scoped to the compact reference scale. */
+.contact-hero-grid h1{margin:0 0 7px;font-size:clamp(29px,2.4vw,36px);line-height:1.08;letter-spacing:-.035em}
+@media(max-width:720px){.contact-hero-grid h1{font-size:32px}}
+@media(max-width:430px){.contact-hero-grid h1{font-size:29px}}
+.contact-hero-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:stretch}
+.contact-hero-copy{padding-top:12px;padding-bottom:13px}
+.contact-hero-art{position:relative;min-width:0;height:225px;overflow:hidden;border-radius:100px 0 0 0}
+.contact-hero-art .contact-hero-image{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center 48%;border-radius:0}
+.contact-hero-art::before{position:absolute;z-index:1;top:-118px;left:-167px;width:330px;height:330px;border:6px solid transparent;border-top-color:#ff5a00;border-left-color:#ff5a00;border-radius:50%;transform:rotate(-18deg);content:"";pointer-events:none}
+.contact-hero-brand{position:absolute;z-index:2;top:12%;left:38%;display:grid;justify-items:center;padding:2px 8px;color:#14203a;text-align:center;text-shadow:0 1px 4px rgba(255,255,255,.85)}
+.contact-hero-brand strong{color:#f15b16;font-size:clamp(19px,2.1vw,30px);font-weight:800;line-height:1;letter-spacing:-.04em}
+.contact-hero-brand small{margin-top:2px;font-size:clamp(5px,.55vw,8px);font-weight:800;line-height:1.05}
+.contact-info-card>svg{width:28px;height:28px;padding:5px;border-radius:6px;background:var(--contact-orange);color:#fff}
+.contact-info-card:nth-child(2)>svg{background:#13ae5a;color:#fff}
+@media(min-width:1500px){.contact-hero-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.contact-hero-copy{margin-left:0}.contact-hero-art{height:225px}}
+@media(max-width:720px){.contact-hero-grid{grid-template-columns:1fr}.contact-hero-art{height:auto;aspect-ratio:1.72;border-radius:0}.contact-hero-art .contact-hero-image{height:100%;aspect-ratio:auto;object-position:center 48%}.contact-hero-art::before{top:-135px;left:-180px;width:310px;height:310px}.contact-hero-brand{left:40%;top:10%}}
+.contact-hero-art::before{top:0;left:0;width:min(260px,38%);height:100%;border:0;border-radius:0;transform:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 200'%3E%3Cpath d='M4 198C30 90 98 8 255 4' fill='none' stroke='%23ff5a00' stroke-width='7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left top;background-size:100% 100%}
+@media(max-width:720px){.contact-hero-art::before{width:min(220px,52%);height:100%}}
+.contact-hero-art::before{display:none}

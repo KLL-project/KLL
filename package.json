@@ -1,8 +1,14 @@
 {
-  "name": "kll-financial-site-sample-backend",
+  "name": "kll-workspace",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "build": "npm --prefix frontend run build",
+    "start": "node backend/scripts/start-production.mjs",
+    "start:check": "node backend/scripts/start-production.mjs --check-only",
+    "backend:build": "powershell -ExecutionPolicy Bypass -File build-all-services.ps1",
+    "backend:node-build": "npm --prefix backend run build",
+    "backend:test": "npm --prefix backend test",
+    "backend:e2e": "npm --prefix backend run test:e2e"
   }
 }

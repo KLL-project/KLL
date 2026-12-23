@@ -1,0 +1,59 @@
+{
+  "sourcePages": 17,
+  "detectedQuestions": 91,
+  "importedRecords": 91,
+  "failedImports": [],
+  "duplicateQuestions": [
+    {
+      "question": "What is the maximum repayment tenure?",
+      "firstIndex": 31,
+      "duplicateIndex": 37,
+      "categorySlug": "residential-mortgage"
+    },
+    {
+      "question": "Is collateral required?",
+      "firstIndex": 32,
+      "duplicateIndex": 38,
+      "categorySlug": "residential-mortgage"
+    },
+    {
+      "question": "Is collateral required?",
+      "firstIndex": 32,
+      "duplicateIndex": 43,
+      "categorySlug": "commercial-mortgage"
+    },
+    {
+      "question": "What is the Eligibility for a Business Loan?",
+      "firstIndex": 68,
+      "duplicateIndex": 69,
+      "categorySlug": "business-loans"
+    },
+    {
+      "question": "How Do I Choose the Right Insurance Plan?",
+      "firstIndex": 86,
+      "duplicateIndex": 88,
+      "categorySlug": "insurance"
+    }
+  ],
+  "categoryAssignments": {
+    "Home Loans": 6,
+    "Home Purchase Loans": 6,
+    "Construction Loans": 6,
+    "Top-up Loans": 5,
+    "Home Loan Balance Transfer": 6,
+    "Mortgage Loans": 6,
+    "Residential Mortgage": 6,
+    "Commercial Mortgage": 6,
+    "Loan Against Under Construction Property": 4,
+    "Open Plot Mortgage Loans": 5,
+    "Professional Loans": 5,
+    "CA Loans": 3,
+    "Doctor Loans": 4,
+    "Business Loans": 6,
+    "Personal Loans": 4,
+    "Property Management": 4,
+    "Resources": 5,
+    "Insurance": 4
+  },
+  "note": "Duplicates are retained for admin review; no source wording is deduplicated."
+}

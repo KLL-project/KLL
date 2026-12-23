@@ -1,9 +1,11 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loanPages } from './loan-pages.js';
 
-const root = process.cwd();
-const output = join(root, 'client-site');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const output = join(root, 'dist');
+await rm(output, { recursive: true, force: true });
 const pages = [
   ['index.html', 'Home', 'references/screenshots/core/Home page.png'],
   ['loans.html', 'Loans', 'references/screenshots/core/LOANS MAIN PAGE.png'],
@@ -45,11 +47,12 @@ const actionHotspots = [
   ['Call us', 'tel:+919573108108', '84%', '0', '7%', '4.5%'],
   ['Chat on WhatsApp', 'https://wa.me/919573108108', '93%', '94%', '7%', '5%'],
 ];
-const html = (title, image) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="KLL Financial and Marketing Services"><title>${title} | KLL Financial &amp; Marketing Services</title><link rel="stylesheet" href="assets/site.css"></head><body><main class="page"><h1 class="sr-only">${title}</h1><div class="frame"><img src="assets/screenshots/${encodeURIComponent(image.split('/').pop())}" alt="${title}">${[...navigation, ...actionHotspots].map(([label, href, left, top, width, height]) => `<a class="hotspot" href="${href}" aria-label="${label}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} style="left:${left};top:${top};width:${width};height:${height}"></a>`).join('')}</div></main></body></html>`;
-const enquiryHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Enquire with KLL Financial and Marketing Services"><title>Enquiry | KLL Financial &amp; Marketing Services</title><link rel="stylesheet" href="assets/site.css"></head><body class="enquiry-page"><header class="enquiry-header"><a class="brand" href="index.html">KLL<small>Financial &amp; Marketing Services</small></a><a class="back-link" href="index.html">← Back to Home</a></header><main class="enquiry-wrap"><section class="enquiry-copy"><p class="eyebrow">Start your enquiry</p><h1>Let us help you take the next step.</h1><p>Tell us what you need. Our team can respond with guidance for loans, insurance, income tax or property services.</p><ul><li>Simple service-specific enquiry</li><li>Client-side validation</li><li>Call and WhatsApp options</li></ul><div class="contact-actions"><a href="tel:+919573108108">Call +91 9573 108 108</a><a href="https://wa.me/919573108108" target="_blank" rel="noopener">Chat on WhatsApp</a></div></section><section class="form-panel"><h2>Send us a message</h2><p>Fields marked required must be completed.</p><form class="enquiry-form" id="enquiry-form" novalidate><label>Your name<input name="name" autocomplete="name" required></label><label>Mobile number<input name="phone" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,}" required></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Service<select name="service" required><option value="">Select a service</option><option>Home Loans</option><option>Business Loans</option><option>Mortgage Loans</option><option>Professional Loans</option><option>Personal Loans</option><option>Insurance</option><option>Income Tax</option><option>Property Management</option></select></label><label>Your message<textarea name="message" rows="4" required></textarea></label><p class="status" id="status" aria-live="polite"></p><button class="submit" type="submit">Send Enquiry</button></form></section></main><script src="assets/enquiry.js"></script></body></html>`;
+const html = (title, image) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="KLL Financial and Marketing Services"><title>${title} | KLL Financial &amp; Marketing Services</title><link rel="icon" type="image/svg+xml" href="assets/kll-favicon.svg"><link rel="stylesheet" href="assets/site.css"></head><body><main class="page"><h1 class="sr-only">${title}</h1><div class="frame"><img src="assets/screenshots/${encodeURIComponent(image.split('/').pop())}" alt="${title}">${[...navigation, ...actionHotspots].map(([label, href, left, top, width, height]) => `<a class="hotspot" href="${href}" aria-label="${label}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} style="left:${left};top:${top};width:${width};height:${height}"></a>`).join('')}</div></main></body></html>`;
+const enquiryHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Enquire with KLL Financial and Marketing Services"><title>Enquiry | KLL Financial &amp; Marketing Services</title><link rel="icon" type="image/svg+xml" href="assets/kll-favicon.svg"><link rel="stylesheet" href="assets/site.css"></head><body class="enquiry-page"><header class="enquiry-header"><a class="brand" href="index.html">KLL<small>Financial &amp; Marketing Services</small></a><a class="back-link" href="index.html">← Back to Home</a></header><main class="enquiry-wrap"><section class="enquiry-copy"><p class="eyebrow">Start your enquiry</p><h1>Let us help you take the next step.</h1><p>Tell us what you need. Our team can respond with guidance for loans, insurance, income tax or property services.</p><ul><li>Simple service-specific enquiry</li><li>Client-side validation</li><li>Call and WhatsApp options</li></ul><div class="contact-actions"><a href="tel:+919573108108">Call +91 9573 108 108</a><a href="https://wa.me/919573108108" target="_blank" rel="noopener">Chat on WhatsApp</a></div></section><section class="form-panel"><h2>Send us a message</h2><p>Fields marked required must be completed.</p><form class="enquiry-form" id="enquiry-form" novalidate><label>Your name<input name="name" autocomplete="name" required></label><label>Mobile number<input name="phone" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,}" required></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Service<select name="service" required><option value="">Select a service</option><option>Home Loans</option><option>Business Loans</option><option>Mortgage Loans</option><option>Professional Loans</option><option>Personal Loans</option><option>Insurance</option><option>Income Tax</option><option>Property Management</option></select></label><label>Your message<textarea name="message" rows="4" required></textarea></label><p class="status" id="status" aria-live="polite"></p><button class="submit" type="submit">Send Enquiry</button></form></section></main><script src="assets/enquiry.js"></script></body></html>`;
 const formScript = `const form=document.querySelector('#enquiry-form');const status=document.querySelector('#status');form.addEventListener('submit',async event=>{event.preventDefault();if(!form.checkValidity()){status.textContent='Please complete all required fields with valid details.';status.className='status error';form.reportValidity();return}try{const response=await fetch((['localhost','127.0.0.1'].includes(location.hostname)?location.protocol+'//'+location.hostname+':5500':location.origin)+'/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(!response.ok)throw new Error();status.textContent='Thank you. Your enquiry has been received.';status.className='status success';form.reset()}catch{status.textContent='Could not send your enquiry. Please call us.';status.className='status error'}});`;
 
 await mkdir(join(output, 'assets', 'screenshots'), { recursive: true });
+await cp(join(root, 'assets', 'kll-favicon.svg'), join(output, 'assets', 'kll-favicon.svg'));
 await writeFile(join(output, 'assets', 'site.css'), css);
 await writeFile(join(output, 'assets', 'enquiry.js'), formScript);
 for (const [filename, title, source] of pages) {
@@ -62,23 +65,26 @@ await writeFile(join(output, 'enquiry.html'), enquiryHtml);
 await cp(join(root, 'index.html'), join(output, 'index.html'));
 await cp(join(root, 'admin.html'), join(output, 'admin.html'));
 await cp(join(root, 'admin-login.html'), join(output, 'admin-login.html'));
-await cp(join(root, 'scripts'), join(output, 'scripts'), { recursive: true });
+await cp(join(root, 'scripts'), join(output, 'scripts'), { recursive: true, filter: (source) => !source.split(/[\\/]+/).includes('import-client-faqs.mjs') });
 await cp(join(root, 'styles'), join(output, 'styles'), { recursive: true });
-await cp(join(root, 'references'), join(output, 'references'), { recursive: true });
+await cp(join(root, 'references'), join(output, 'references'), { recursive: true, filter: (source) => !source.split(/[\\/]+/).includes('briefs') });
 await cp(join(root, 'assets', 'about'), join(output, 'assets', 'about'), { recursive: true });
 await cp(join(root, 'assets', 'contact'), join(output, 'assets', 'contact'), { recursive: true });
 await cp(join(root, 'assets', 'home'), join(output, 'assets', 'home'), { recursive: true });
+await cp(join(root, 'assets', 'services'), join(output, 'assets', 'services'), { recursive: true });
 await cp(join(root, 'assets', 'insurance'), join(output, 'assets', 'insurance'), { recursive: true });
+await cp(join(root, 'assets', 'income-tax'), join(output, 'assets', 'income-tax'), { recursive: true });
+await cp(join(root, 'assets', 'property'), join(output, 'assets', 'property'), { recursive: true });
 await cp(join(root, 'assets', 'resources'), join(output, 'assets', 'resources'), { recursive: true });
 await cp(join(root, 'assets', 'loans'), join(output, 'assets', 'loans'), { recursive: true });
 await cp(join(root, 'assets', 'partners'), join(output, 'assets', 'partners'), { recursive: true });
 const aboutShell = (await readFile(join(root, 'index.html'), 'utf8'))
   .replace('<title>KLL Financial & Marketing Services</title>', '<title>About Us | KLL Financial &amp; Marketing Services</title>')
-  .replace('<script type="module" src="scripts/app.js?v=reference-20261002"></script>', '<script>if (!location.hash) location.hash = "#/about";</script>\n    <script type="module" src="scripts/app.js?v=reference-20261002"></script>');
+  .replace('<script type="module" src="scripts/app.js?v=resources-redesign-2"></script>', '<script>if (!location.hash) location.hash = "#/about";</script>\n    <script type="module" src="scripts/app.js?v=resources-redesign-2"></script>');
 await writeFile(join(output, 'about.html'), aboutShell);
 const contactShell = (await readFile(join(root, 'index.html'), 'utf8'))
   .replace('<title>KLL Financial & Marketing Services</title>', '<title>Contact Us | KLL Financial &amp; Marketing Services</title>')
-  .replace('<script type="module" src="scripts/app.js?v=reference-20261002"></script>', '<script>if (!location.hash) location.hash = "#/contact";</script>\n    <script type="module" src="scripts/app.js?v=reference-20261002"></script>');
+  .replace('<script type="module" src="scripts/app.js?v=resources-redesign-2"></script>', '<script>if (!location.hash) location.hash = "#/contact";</script>\n    <script type="module" src="scripts/app.js?v=resources-redesign-2"></script>');
 await writeFile(join(output, 'contact.html'), contactShell);
 const loanShellBase = (await readFile(join(root, 'index.html'), 'utf8'))
   .replace('<title>KLL Financial & Marketing Services</title>', '<title>Loan Services | KLL Financial &amp; Marketing Services</title>')
@@ -87,7 +93,7 @@ for (const page of loanPages) {
   const directory = join(output, 'loans', page.slug);
   await mkdir(directory, { recursive: true });
   const shell = loanShellBase.replace('<title>Loan Services | KLL Financial &amp; Marketing Services</title>', `<title>${page.title} | KLL Financial &amp; Marketing Services</title>`)
-    .replace('<script type="module" src="scripts/app.js?v=reference-20261002"></script>', `<script>if (!location.hash) location.hash = "#${page.route}";</script>\n    <script type="module" src="scripts/app.js?v=reference-20261002"></script>`);
+    .replace('<script type="module" src="scripts/app.js?v=resources-redesign-2"></script>', `<script>if (!location.hash) location.hash = "#${page.route}";</script>\n    <script type="module" src="scripts/app.js?v=resources-redesign-2"></script>`);
   await writeFile(join(directory, 'index.html'), shell);
 }
-console.log(`Built ${pages.length} reference pages and ${loanPages.length} loan routes in client-site.`);
+console.log(`Built ${pages.length} reference pages and ${loanPages.length} loan routes in frontend/dist.`);

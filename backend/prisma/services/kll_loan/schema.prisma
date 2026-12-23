@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/kll_loan_db"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model EligibilitySettings {
+  id                   String   @id @default(uuid()) @db.Char(36)
+  maxFoirPercent       Float    @default(60)
+  salariedMaxAge       Int      @default(60)
+  businessMaxAge       Int      @default(70)
+  defaultInterestRate  Float    @default(8.5)
+  maxTenureYears       Int      @default(30)
+  salariedMaturityAge  Int      @default(60)
+  businessMaturityAge  Int      @default(70)
+  active               Boolean  @default(true)
+  updatedAt            DateTime @updatedAt
+
+}
+
+model LoanProduct {
+  id          String   @id @default(uuid()) @db.Char(36)
+  slug        String   @unique @db.VarChar(120)
+  name        String   @db.VarChar(160)
+  category    String   @db.VarChar(80)
+  content     Json
+  published   Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+  @@index([category, published])
+
+}
+
+model LoanCategory {
+  id        String   @id @default(uuid()) @db.Char(36)
+  slug      String   @unique @db.VarChar(120)
+  name      String   @db.VarChar(160)
+  secured   Boolean  @default(false)
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+  @@index([active, sortOrder])
+
+}

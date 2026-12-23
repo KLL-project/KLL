@@ -109,7 +109,7 @@
 .insurance-faq-list summary::-webkit-details-marker{display:none}
 .insurance-faq-list summary:after{content:"⌄";color:var(--ins-ink);font-size:13px;line-height:9px;transition:transform .15s ease}
 .insurance-faq-list details[open] summary:after{transform:rotate(180deg)}
-.insurance-faq-list p{margin:7px 0 0;color:var(--ins-muted);font-size:9px;line-height:1.45}
+.insurance-faq-list p{margin:7px 0 0;color:var(--ins-muted);font-size:9px;line-height:1.45;white-space:pre-line}
 .insurance-cta{min-height:78px;display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:16px;padding:9px 18px;border-radius:9px;background:linear-gradient(100deg,#f05a16,#ff741b);color:white;overflow:hidden}
 .insurance-cta>img{width:100px;height:60px;object-fit:cover;object-position:center;border-radius:7px;mix-blend-mode:screen}
 .insurance-cta h2{margin:0 0 3px;color:white;font-size:16px;line-height:1.25}

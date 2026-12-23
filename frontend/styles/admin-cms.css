@@ -1,0 +1,17 @@
+.admin-body .nav-item{width:100%;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer}
+.admin-body [data-admin-view][hidden],.admin-body .nav-item[hidden]{display:none!important}
+.admin-management .table-wrap{overflow:auto}
+.admin-management table{min-width:840px}
+.admin-management td button{margin:2px;padding:6px 9px;border:1px solid #dce3ed;border-radius:5px;background:#fff;color:#35506e;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.admin-management td button:hover,.admin-management td button:focus{border-color:var(--orange);color:#b94719}
+.admin-management td strong,.admin-management td small{display:block;max-width:580px;white-space:normal}
+.admin-management td small{margin-top:5px;color:var(--muted);line-height:1.45;max-height:4.4em;overflow:hidden}
+.admin-edit-dialog{width:min(760px,calc(100vw - 28px));max-height:calc(100vh - 30px);overflow:auto}
+.admin-edit-dialog .detail-content{display:grid;gap:14px}
+.admin-edit-dialog label{display:grid;gap:6px;color:#53627a;font-size:12px;font-weight:700}
+.admin-edit-dialog input:not([type=hidden]):not([type=checkbox]),.admin-edit-dialog select,.admin-edit-dialog textarea{width:100%;padding:10px;border:1px solid #dce3ed;border-radius:6px;color:#263951;font:13px 'DM Sans',sans-serif}
+.admin-edit-dialog input[type=checkbox]{width:18px;height:18px;accent-color:var(--orange)}
+.admin-edit-dialog textarea{resize:vertical;line-height:1.5}
+.admin-edit-dialog .dialog-top{position:sticky;top:-30px;z-index:1;background:#fff}
+@media(max-width:760px){.admin-edit-dialog{padding:0}.admin-edit-dialog .detail-content{padding:20px}.admin-management .inbox-heading{gap:10px;flex-wrap:wrap}}
+@media(max-width:760px){.admin-body .admin-sidebar{width:100%;max-width:100%;height:auto;min-height:58px;padding:10px 12px;overflow:visible;flex-wrap:wrap;align-content:start;gap:6px}.admin-body .admin-brand{flex:0 0 100%}.admin-body .nav-item{width:auto;flex:0 0 auto;margin:0;height:36px;padding:0 9px}}

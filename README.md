@@ -1,39 +1,47 @@
-# KLL Financial & Marketing Services website
+﻿# KLL Financial & Marketing Services
 
-A responsive lead-generation website with a sample Node.js backend and persistent JSON enquiry database.
+## Current application
 
-## Run locally
+- Frontend: static vanilla JavaScript, HTML and CSS generated from `frontend/` into `frontend/dist/`.
+- Active APIs: ten Node.js/TypeScript services in `backend/`, connected to nine MySQL schemas.
+- `backend/spring-backend/` contains a Java 21 / Spring Boot shadow migration. It is not the active frontend API stack.
+- No production traffic is managed or switched by this repository.
 
-Install Node.js LTS. From the project folder, build the static site and start the app:
+## Build and verify
 
 ```powershell
-node scripts\build-static.mjs
-node server.js
+npm.cmd run build
+npm.cmd run backend:node-build
+npm.cmd run start:check
 ```
 
-Open `http://localhost:5500`. The website and admin pages must be served by `server.js` so their API requests and sign-in work.
+`start:check` validates environment variables and runs read-only `SELECT 1` checks against all nine configured KLL schemas. It does not create, migrate, or seed databases.
 
-The build creates the website files in `client-site`; `server.js` serves them together with the API.
+## Start the current APIs
 
-## Client-demo pages
+Create `backend/.env` from `backend/.env.example` with the correct environment-specific values, then run:
 
-- `#/` Home
-- `#/services` Full service catalogue and every loan category
-- `#/service/home-purchase-loans` Individual loan-page example
-- `#/insurance`, `#/income-tax`, `#/property-management`
-- `#/about`, `#/resources`, `#/faq`, `#/contact`
-- `admin-login.html` Demo admin sign-in
-- `admin.html` Enquiry management preview (sample data only)
+```powershell
+npm.cmd start
+```
 
-Open `/admin-login.html` and sign in with the local sample account: `admin@kllfm.com` / `KLLdemo2026!`. The admin page lists enquiries saved in `data/enquiries.json`; status and notes updates are saved there too. Public enquiry forms submit to the backend. The sample server binds to `127.0.0.1` and is for local demonstration only.
+The launcher checks environment and database connectivity before starting the Node supervisor. It does not serve the frontend. Serve `frontend/dist/` through a static web server and proxy same-origin `/api/` requests to `127.0.0.1:5000`. Keep service ports 5001–5009 private. Stop/restart and health scripts are in the repository root.
 
-Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optionally `PORT` in the environment to change the local sample account or port. Do not expose this sample server to the public internet; use a production database, HTTPS, secret management, stronger abuse protection, and deployment review before handling real customer information.
+Do not use `backend/legacy-server.mjs` as a production server; it is the old file-backed demo and is no longer the root `npm start` target. The root start target does not create or reset admin users; administrator accounts are database-managed.
 
-## Production configuration
+## Prepare a staging archive
 
-Edit `scripts/config.js` before deployment:
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File .\prepare-release.ps1
+```
 
-- Set `analyticsId` and initialize the preferred analytics provider through the deployment environment.
-- Replace any marked placeholders with approved business details and legal copy.
+This builds the static frontend and Node APIs, runs the local preflight, then writes a timestamped archive and SHA-256 file under `releases/`. It excludes `.env`, local enquiry records, database backups, uploaded media and `node_modules`. Follow `KLL_DEPLOYMENT_GUIDE.md` and replace example domains/TLS settings before staging.
 
-The backend validates enquiry fields and includes basic local sign-in throttling. A production deployment still needs a hardened server setup and operational security controls.
+## Tests
+
+- `npm.cmd --prefix backend test` — backend Jest/Supertest tests; some current admin-auth cases fail because the configured test login is rejected.
+- `npx.cmd --prefix backend playwright test` — public, responsive and admin browser suites.
+- `node --test backend/tests/faq-import.test.mjs` — verifies 91 FAQ import records and preserved duplicate entries.
+- `powershell.exe -ExecutionPolicy Bypass -File .\build-all-services.ps1` — builds/tests the Spring shadow modules.
+
+Read `KLL_TEST_REPORT.md`, `KLL_SECURITY_REVIEW.md`, and `KLL_DEPLOYMENT_GUIDE.md` for scope and outstanding blockers. This project is not yet accepted as the requested React + Vite + Spring Boot production stack; no deployment should be represented as production-ready until those blockers are closed.

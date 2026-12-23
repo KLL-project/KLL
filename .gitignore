@@ -1,7 +1,17 @@
 node_modules/
+frontend/dist/
 .env
 .env.*
 !.env.example
+backend/.env
+backend/generated/
+backend/dist/
+backend/run/
+backend/spring-backend/**/target/
+backend/spring-backend/run/
+backend/spring-backend/logs/
+backend/logs/
+backend/uploads/
 backend.log
 backend-error.log
 __pycache__/
@@ -9,3 +19,8 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+/releases/
+
+# Local customer enquiry submissions (keep outside public source control)
+/backend/data/enquiries.json

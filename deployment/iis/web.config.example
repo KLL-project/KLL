@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <system.webServer>
+    <!-- Requires IIS URL Rewrite and ARR proxy enabled at the server level. -->
+    <security>
+      <requestFiltering>
+        <requestLimits maxAllowedContentLength="15728640" />
+      </requestFiltering>
+    </security>
+    <rewrite>
+      <rules>
+        <rule name="KLL API reverse proxy" stopProcessing="true">
+          <match url="^api/(.*)" />
+          <action type="Rewrite" url="http://127.0.0.1:5000/api/{R:1}" />
+        </rule>
+        <rule name="KLL SPA fallback" stopProcessing="true">
+          <match url=".*" />
+          <conditions logicalGrouping="MatchAll">
+            <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+          </conditions>
+          <action type="Rewrite" url="index.html" />
+        </rule>
+      </rules>
+    </rewrite>
+  </system.webServer>
+</configuration>

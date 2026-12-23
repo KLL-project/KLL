@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/kll_faq_db"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Faq {
+  id            String   @id @default(uuid()) @db.Char(36)
+  sourceKey     String   @unique @db.Char(64)
+  sourceIndex   Int
+  categorySlug  String   @db.VarChar(100)
+  categoryName  String   @db.VarChar(120)
+  sourceHeading String   @db.VarChar(180)
+  question      String   @db.VarChar(1000)
+  answer        String   @db.Text
+  published     Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  @@index([categorySlug, published, sortOrder])
+
+}
+
+model FaqCategory {
+  id        String   @id @default(uuid()) @db.Char(36)
+  slug      String   @unique @db.VarChar(100)
+  name      String   @db.VarChar(120)
+  pageSlug  String   @db.VarChar(120)
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  @@index([pageSlug, active, sortOrder])
+
+}

@@ -1,0 +1,9 @@
+{
+  "maxFoirPercent": 60,
+  "salariedMaxAge": 60,
+  "businessMaxAge": 70,
+  "defaultInterestRate": 8.5,
+  "maxTenureYears": 30,
+  "salariedMaturityAge": 60,
+  "businessMaturityAge": 70
+}

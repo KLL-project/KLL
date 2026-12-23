@@ -1,0 +1,644 @@
+{
+  "source": "references/briefs/FAQ.doc",
+  "extractedSource": "references/briefs/FAQ.extracted.txt",
+  "detected": 91,
+  "items": [
+    {
+      "sourceHeading": "HOME LOANS TAB :",
+      "categorySlug": "home-loans",
+      "categoryName": "Home Loans",
+      "question": "What is the minimum CIBIL score required for a Home Loan?",
+      "answer": "Most banks prefer a CIBIL score of 750 or above for faster approval and competitive interest rates. However, some lenders may consider applications with scores as low as 650–700, depending on your income, repayment capacity, property details, and overall credit profile. At KLL Financial & Marketing Services, we compare offers from multiple banks and NBFCs to help you find the best home loan option based on your eligibility."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB :",
+      "categorySlug": "home-loans",
+      "categoryName": "Home Loans",
+      "question": "What documents are required for a Home Loan?",
+      "answer": "To apply for a Home Loan, you generally need:\n\nIdentity Proof: Aadhaar Card, PAN Card, Passport, Driving Licence, or Voter ID.\n\nAddress Proof: Aadhaar, Passport, Utility Bill, or Rent Agreement.\n\nIncome Proof: Salary slips, Form 16, bank statements (for salaried applicants) or ITRs, financial statements, GST returns, and business bank statements (for self-employed applicants).\n\nProperty Documents: Sale Agreement, Sale Deed, Approved Building Plan, Encumbrance Certificate, Property Tax Receipts, and builder-related documents (if applicable).\n\nPhotographs: Recent passport-size photographs of all applicants.\n\nAt KLL Financial & Marketing Services, our loan experts help you prepare and verify all required documents, ensuring a smooth and hassle-free home loan approval process."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB :",
+      "categorySlug": "home-loans",
+      "categoryName": "Home Loans",
+      "question": "How long does Home Loan approval take?",
+      "answer": "Home loan approval generally takes 3 to 10 working days, depending on the lender, document completeness, credit assessment, and property verification. Once the loan is sanctioned and all formalities are completed, the loan amount is usually disbursed within 1 to 3 working days. At KLL Financial & Marketing Services, our experts work closely with leading banks and NBFCs to help ensure a faster and hassle-free approval process."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB :",
+      "categorySlug": "home-loans",
+      "categoryName": "Home Loans",
+      "question": "Can I get a Home Loan without a salary slip?",
+      "answer": "Yes. If you are self-employed, a business owner, a professional, or have a regular source of non-salary income, you may still qualify for a home loan. Instead of salary slips, lenders typically require documents such as Income Tax Returns (ITRs), bank statements, business proof, financial statements, and GST returns (if applicable). Approval depends on your income stability, credit profile, repayment capacity, and the lender's eligibility criteria.\n\nKLL Financial & Marketing Services helps you compare multiple lenders and guides you through the documentation process to improve your chances of approval."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB :",
+      "categorySlug": "home-loans",
+      "categoryName": "Home Loans",
+      "question": "is a Home Loan Balance Transfer Beneficial?",
+      "answer": "Yes, a Home Loan Balance Transfer can be beneficial if it helps you reduce your interest rate, lower your EMI, or save money over the remaining loan tenure. However, it's important to compare the savings against any transfer-related charges before making a decision."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB :",
+      "categorySlug": "home-loans",
+      "categoryName": "Home Loans",
+      "question": "Can I Prepay or Foreclose My Home Loan?",
+      "answer": "Yes. Most banks and NBFCs in India allow you to partially prepay or fully foreclose your home loan. However, the applicable terms, conditions, and charges (if any) depend on the lender, the type of interest rate (floating or fixed), and the loan agreement."
+    },
+    {
+      "sourceHeading": "HOME LOANS – PURCHASE LAONS:",
+      "categorySlug": "home-purchase-loans",
+      "categoryName": "Home Purchase Loans",
+      "question": "What is a Home Purchase Loan?",
+      "answer": "A Home Purchase Loan is a loan that helps you buy a new, resale, or ready-to-move residential property. The lender finances a portion of the property's cost, and you repay the loan through monthly EMIs over an agreed tenure."
+    },
+    {
+      "sourceHeading": "HOME LOANS – PURCHASE LAONS:",
+      "categorySlug": "home-purchase-loans",
+      "categoryName": "Home Purchase Loans",
+      "question": "Who is eligible for a Home Purchase Loan?",
+      "answer": "Home Purchase Loans are available to:\n\nSalaried Employees\n\nSelf-Employed Professionals\n\nBusiness Owners\n\nNRIs (subject to lender policy)\n\nEligibility depends on your income, age, credit score, repayment capacity, property details, and the lender's criteria."
+    },
+    {
+      "sourceHeading": "HOME LOANS – PURCHASE LAONS:",
+      "categorySlug": "home-purchase-loans",
+      "categoryName": "Home Purchase Loans",
+      "question": "What is the interest rate on a Home Purchase Loan?",
+      "answer": "Interest rates generally start from around 8.00% per annum, depending on your CIBIL score, income, loan amount, repayment capacity, and the lender's policy."
+    },
+    {
+      "sourceHeading": "HOME LOANS – PURCHASE LAONS:",
+      "categorySlug": "home-purchase-loans",
+      "categoryName": "Home Purchase Loans",
+      "question": "What is the maximum loan tenure?",
+      "answer": "Most banks and NBFCs offer repayment tenures of up to 30 years, subject to the applicant's age and lender eligibility."
+    },
+    {
+      "sourceHeading": "HOME LOANS – PURCHASE LAONS:",
+      "categorySlug": "home-purchase-loans",
+      "categoryName": "Home Purchase Loans",
+      "question": "Is collateral required for a Home Purchase Loan?",
+      "answer": "Yes. A Home Purchase Loan is a secured loan, and the property being purchased generally serves as the collateral until the loan is fully repaid."
+    },
+    {
+      "sourceHeading": "HOME LOANS – PURCHASE LAONS:",
+      "categorySlug": "home-purchase-loans",
+      "categoryName": "Home Purchase Loans",
+      "question": "How much down payment is required?",
+      "answer": "Most lenders require the borrower to contribute 10%–25% of the property's value as a down payment. The exact amount depends on the property's value, RBI regulations, and the lender's Loan-to-Value (LTV) policy."
+    },
+    {
+      "sourceHeading": "HOME OANS – CONSTRUCTION LOAS:",
+      "categorySlug": "construction-loans",
+      "categoryName": "Construction Loans",
+      "question": "What is a Construction Loan?",
+      "answer": "A Construction Loan is a type of home loan designed for individuals who already own a residential plot and need financial assistance to construct a new house on that land. Unlike a regular home purchase loan, the loan amount is disbursed in stages based on the progress of construction."
+    },
+    {
+      "sourceHeading": "HOME OANS – CONSTRUCTION LOAS:",
+      "categorySlug": "construction-loans",
+      "categoryName": "Construction Loans",
+      "question": "Is a Construction Loan different from a Home Loan?",
+      "answer": "Yes. A Home Loan is generally used to purchase a ready or under-construction property from a builder, whereas a Construction Loan is specifically for building a house on land you already own."
+    },
+    {
+      "sourceHeading": "HOME OANS – CONSTRUCTION LOAS:",
+      "categorySlug": "construction-loans",
+      "categoryName": "Construction Loans",
+      "question": "How is the loan amount disbursed?",
+      "answer": "Unlike a regular Home Loan, a Construction Loan is usually released in stages based on the progress of construction, after inspections by the lender."
+    },
+    {
+      "sourceHeading": "HOME OANS – CONSTRUCTION LOAS:",
+      "categorySlug": "construction-loans",
+      "categoryName": "Construction Loans",
+      "question": "What is the Interest Rate on a Construction Loan?",
+      "answer": "The interest rate on a Construction Loan varies from one bank or NBFC to another and depends on factors such as your credit (CIBIL) score, income, repayment capacity, property documents, construction estimate, and the lender's credit policy.\n\nGenerally, Construction Loan interest rates start from around 8.00% per annum and may range up to 10.50%–11.50% per annum, depending on the lender and your eligibility."
+    },
+    {
+      "sourceHeading": "HOME OANS – CONSTRUCTION LOAS:",
+      "categorySlug": "construction-loans",
+      "categoryName": "Construction Loans",
+      "question": "Is Collateral Required for a Construction Loan?",
+      "answer": "Yes, in most cases. A Construction Loan is a secured loan, which means the lender requires security (collateral) before approving the loan.\n\nTypically, the land (plot) on which you are constructing the house serves as the primary collateral. Once the house is completed, the lender's mortgage usually extends to both the land and the constructed property."
+    },
+    {
+      "sourceHeading": "HOME OANS – CONSTRUCTION LOAS:",
+      "categorySlug": "construction-loans",
+      "categoryName": "Construction Loans",
+      "question": "What is the Loan Tenure for a Construction Loan?",
+      "answer": "The loan tenure is the total period over which you repay your Construction Loan through monthly EMIs.\n\nMost banks and NBFCs in India offer Construction Loan tenures of up to 30 years, subject to the applicant's age, income, repayment capacity, and the lender's policy."
+    },
+    {
+      "sourceHeading": "HOME LOANS – TOPUP LOANS :",
+      "categorySlug": "top-up-loans",
+      "categoryName": "Top-up Loans",
+      "question": "What is a Top-Up Loan?",
+      "answer": "A Top-Up Loan is an additional loan that eligible borrowers can obtain over their existing home loan or mortgage loan. It allows you to access extra funds without applying for a completely new loan. The loan can typically be used for purposes such as home renovation, business expansion, education, medical expenses, debt consolidation, or other approved financial needs, subject to the lender's policy. Approval depends on your repayment history, credit profile, loan eligibility, and the lender's assessment.\n\nKLL Financial & Marketing Services helps you compare Top-Up Loan options from 40+ leading banks and NBFCs, ensuring competitive interest rates, quick processing, and expert guidance throughout the loan journey."
+    },
+    {
+      "sourceHeading": "HOME LOANS – TOPUP LOANS :",
+      "categorySlug": "top-up-loans",
+      "categoryName": "Top-up Loans",
+      "question": "How Much Top-Up Loan Can I Get?",
+      "answer": "The amount of a Top-Up Loan depends on several factors, including your existing loan, repayment history, income, credit profile, and your lender's eligibility criteria.\n\nMost banks and NBFCs may offer a Top-Up Loan ranging from ₹1 lakh to several crores, depending on your eligibility and the available value of the property securing your loan."
+    },
+    {
+      "sourceHeading": "HOME LOANS – TOPUP LOANS :",
+      "categorySlug": "top-up-loans",
+      "categoryName": "Top-up Loans",
+      "question": "What is the interest rate on a Top-Up Loan?",
+      "answer": "Top-Up Loan interest rates generally start from around 8.0% per annum and vary based on your CIBIL score, repayment history, income, existing home loan, loan amount, and the lender's credit policy. In many cases, the Top-Up Loan rate is the same as or slightly higher than your existing home loan interest rate.\n\nAt KLL Financial & Marketing Services, we compare offers from 40+ leading Banks & NBFCs to help you secure the most competitive Top-Up Loan interest rate based on your eligibility."
+    },
+    {
+      "sourceHeading": "HOME LOANS – TOPUP LOANS :",
+      "categorySlug": "top-up-loans",
+      "categoryName": "Top-up Loans",
+      "question": "Can I Get a Top-Up Loan Without Documents?",
+      "answer": "Generally, no. Most banks and NBFCs require some documentation before approving a Top-Up Loan. However, if you already have an existing loan with the same lender and your KYC and income records are up to date, the documentation process is often much simpler than applying for a new loan.\n\nIn some cases, the lender may ask for only a few updated documents instead of the complete set.\n\nKLL Financial & Marketing Services helps you compare multiple lenders and guides you through the documentation process to make your Top-Up Loan approval as quick and hassle-free as possible."
+    },
+    {
+      "sourceHeading": "HOME LOANS – TOPUP LOANS :",
+      "categorySlug": "top-up-loans",
+      "categoryName": "Top-up Loans",
+      "question": "How Long Does It Take to Get a Top-Up Loan Approved?",
+      "answer": "The approval time for a Top-Up Loan typically ranges from 2 to 7 working days, depending on the lender, your eligibility, and the completeness of your documents.\n\nIf you are an existing customer with a good repayment history, some banks and NBFCs may offer pre-approved Top-Up Loans, which can be processed even faster.\n\nAt KLL Financial & Marketing Services, we work with 40+ leading Banks & NBFCs to help you secure faster approvals through expert documentation support and end-to-end assistance."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB – BALANCE TRENSFER :",
+      "categorySlug": "balance-transfer",
+      "categoryName": "Home Loan Balance Transfer",
+      "question": "What is a Home Loan Balance Transfer?",
+      "answer": "A Home Loan Balance Transfer (HLBT) is the process of transferring your existing home loan from one bank or NBFC to another that offers a lower interest rate, better loan terms, or improved services.\n\nInstead of continuing with your current lender, you move your outstanding loan balance to a new lender to potentially reduce your EMI and overall interest cost."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB – BALANCE TRENSFER :",
+      "categorySlug": "balance-transfer",
+      "categoryName": "Home Loan Balance Transfer",
+      "question": "Will a Home Loan Balance Transfer Reduce My EMI?",
+      "answer": "Yes, in many cases. A Home Loan Balance Transfer can reduce your EMI if the new lender offers a lower interest rate than your current lender.\n\nHowever, the actual reduction depends on factors such as your outstanding loan amount, remaining tenure, new interest rate, and repayment option"
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB – BALANCE TRENSFER :",
+      "categorySlug": "balance-transfer",
+      "categoryName": "Home Loan Balance Transfer",
+      "question": "Is There Any Cost for a Home Loan Balance Transfer?",
+      "answer": "Yes. A Home Loan Balance Transfer may involve certain charges. However, in many cases, the savings from a lower interest rate can outweigh these costs over the remaining loan tenure.\n\nBefore transferring your loan, it's important to compare the total transfer cost with the expected interest savings."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB – BALANCE TRENSFER :",
+      "categorySlug": "balance-transfer",
+      "categoryName": "Home Loan Balance Transfer",
+      "question": "Can I Get a Top-Up Loan with a Home Loan Balance Transfer?",
+      "answer": "Yes. Many banks and NBFCs offer a Top-Up Loan along with a Home Loan Balance Transfer, provided you meet the lender's eligibility criteria.\n\nThis means you can transfer your existing home loan to a new lender at a lower interest rate and, at the same time, borrow additional funds for your financial needs."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB – BALANCE TRENSFER :",
+      "categorySlug": "balance-transfer",
+      "categoryName": "Home Loan Balance Transfer",
+      "question": "Will a Home Loan Balance Transfer Impact My CIBIL Score?",
+      "answer": "Yes, but usually only temporarily. A Home Loan Balance Transfer may cause a small, short-term impact on your CIBIL score because the new lender performs a credit inquiry and opens a new loan account. However, if you continue making your EMIs on time, your credit score generally remains stable or may even improve over time."
+    },
+    {
+      "sourceHeading": "HOME LOANS TAB – BALANCE TRENSFER :",
+      "categorySlug": "balance-transfer",
+      "categoryName": "Home Loan Balance Transfer",
+      "question": "How Long Does a Home Loan Balance Transfer Take?",
+      "answer": "A Home Loan Balance Transfer typically takes 5 to 15 working days, depending on the lender, documentation, property verification, and the closure process with your existing bank or NBFC.\n\nIf all documents are complete and there are no legal or technical issues, the transfer can often be completed even faster."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS :",
+      "categorySlug": "mortgage-loans",
+      "categoryName": "Mortgage Loans",
+      "question": "What is a Mortgage Loan?",
+      "answer": "A Mortgage Loan, also known as a Loan Against Property (LAP), is a secured loan where you pledge your residential, commercial, or certain other eligible properties as collateral to borrow funds. The loan can be used for personal or business purposes, subject to the lender's end-use policy."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS :",
+      "categorySlug": "mortgage-loans",
+      "categoryName": "Mortgage Loans",
+      "question": "What is the interest rate on a Mortgage Loan?",
+      "answer": "Mortgage Loan interest rates generally start from around 8.50% per annum, depending on your CIBIL score, income, property profile, loan amount, and the lender's policy."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS :",
+      "categorySlug": "mortgage-loans",
+      "categoryName": "Mortgage Loans",
+      "question": "What is the maximum repayment tenure?",
+      "answer": "Most lenders offer Mortgage Loan tenures of up to 15–20 years, depending on the applicant's age, repayment capacity, and lender policy."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS :",
+      "categorySlug": "mortgage-loans",
+      "categoryName": "Mortgage Loans",
+      "question": "Is collateral required?",
+      "answer": "Yes. A Mortgage Loan is a secured loan, and the property being mortgaged serves as the collateral until the loan is fully repaid."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS :",
+      "categorySlug": "mortgage-loans",
+      "categoryName": "Mortgage Loans",
+      "question": "Can I get a Mortgage Loan on a rented property?",
+      "answer": "Yes. Many lenders accept self-occupied as well as rented properties, provided they meet legal, technical, and valuation requirements."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS :",
+      "categorySlug": "mortgage-loans",
+      "categoryName": "Mortgage Loans",
+      "question": "Can I prepay or foreclose my Mortgage Loan?",
+      "answer": "Yes. Most lenders allow partial prepayment and foreclosure. Charges, if any, depend on whether the loan has a fixed or floating interest rate and the terms of your loan agreement."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – RESIDENTIAL MORTGAGE:",
+      "categorySlug": "residential-mortgage",
+      "categoryName": "Residential Mortgage",
+      "question": "What is a Residential Mortgage Loan?",
+      "answer": "A Residential Mortgage Loan, also known as a Loan Against Residential Property (LAP), is a secured loan where you pledge your residential property as collateral to borrow funds. You continue to own and occupy the property while repaying the loan."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – RESIDENTIAL MORTGAGE:",
+      "categorySlug": "residential-mortgage",
+      "categoryName": "Residential Mortgage",
+      "question": "What is the interest rate on a Residential Mortgage Loan?",
+      "answer": "Residential Mortgage Loan interest rates generally start from around 8.50% per annum, depending on your credit score, income, loan amount, property profile, and the lender's policy."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – RESIDENTIAL MORTGAGE:",
+      "categorySlug": "residential-mortgage",
+      "categoryName": "Residential Mortgage",
+      "question": "What is the maximum repayment tenure?",
+      "answer": "Most lenders offer repayment tenures of up to 15–20 years, subject to:\n\nApplicant's age\n\nIncome\n\nRepayment capacity\n\nLender's policy"
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – RESIDENTIAL MORTGAGE:",
+      "categorySlug": "residential-mortgage",
+      "categoryName": "Residential Mortgage",
+      "question": "Is collateral required?",
+      "answer": "Yes. Since this is a secured loan, your residential property serves as the collateral until the loan is fully repaid."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – RESIDENTIAL MORTGAGE:",
+      "categorySlug": "residential-mortgage",
+      "categoryName": "Residential Mortgage",
+      "question": "Can I continue living in my house?",
+      "answer": "Yes. You retain ownership and possession of your property. The lender only has a mortgage (security interest) over the property until the loan is repaid."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – RESIDENTIAL MORTGAGE:",
+      "categorySlug": "residential-mortgage",
+      "categoryName": "Residential Mortgage",
+      "question": "Can I mortgage a rented residential property?",
+      "answer": "Yes. Many lenders also accept rented residential properties, provided they satisfy the lender's eligibility and documentation requirements."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS – COMERTIAL MORTGAGE:",
+      "categorySlug": "commercial-mortgage",
+      "categoryName": "Commercial Mortgage",
+      "question": "What is a Commercial Mortgage Loan?",
+      "answer": "A Commercial Mortgage Loan, also known as a Loan Against Commercial Property (LAP), is a secured loan where you mortgage your commercial property to obtain funds for business or other approved financial needs. You continue to own and use the property while repaying the loan."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS – COMERTIAL MORTGAGE:",
+      "categorySlug": "commercial-mortgage",
+      "categoryName": "Commercial Mortgage",
+      "question": "What is the interest rate on a Commercial Mortgage Loan?",
+      "answer": "Commercial Mortgage Loan interest rates generally start from around 8.75% per annum, depending on your credit score, business income, property profile, loan amount, and the lender's policy."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS – COMERTIAL MORTGAGE:",
+      "categorySlug": "commercial-mortgage",
+      "categoryName": "Commercial Mortgage",
+      "question": "Is collateral required?",
+      "answer": "Yes. A Commercial Mortgage Loan is a secured loan, and the commercial property being mortgaged serves as collateral until the loan is fully repaid."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS – COMERTIAL MORTGAGE:",
+      "categorySlug": "commercial-mortgage",
+      "categoryName": "Commercial Mortgage",
+      "question": "Can I continue using my commercial property?",
+      "answer": "Yes. You retain ownership and can continue using your office, shop, warehouse, or commercial building for business purposes while the property remains mortgaged."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS – COMERTIAL MORTGAGE:",
+      "categorySlug": "commercial-mortgage",
+      "categoryName": "Commercial Mortgage",
+      "question": "Can I get a loan on a rented commercial property?",
+      "answer": "Yes. Many lenders accept rented commercial properties, provided they satisfy legal, valuation, and income assessment requirements."
+    },
+    {
+      "sourceHeading": "LOANS – MORTGAGE LOANS – COMERTIAL MORTGAGE:",
+      "categorySlug": "commercial-mortgage",
+      "categoryName": "Commercial Mortgage",
+      "question": "Can I prepay or foreclose the loan?",
+      "answer": "Yes. Most lenders allow partial prepayment and full foreclosure, subject to the terms of your loan agreement. Applicable charges may vary depending on the lender and the loan type."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS - Loan Against Under Construction Property.",
+      "categorySlug": "under-construction-property",
+      "categoryName": "Loan Against Under Construction Property",
+      "question": "What is a Loan Against Under Construction Property?",
+      "answer": "A Loan Against Under Construction Property (LAUCP) is a secured loan where you mortgage an under-construction residential or commercial property to obtain funds for business or personal financial needs, subject to the lender's policy.\n\nUnlike a Home Loan, this loan is secured against the value of the under-construction property."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS - Loan Against Under Construction Property.",
+      "categorySlug": "under-construction-property",
+      "categoryName": "Loan Against Under Construction Property",
+      "question": "Can I mortgage an under-construction property?",
+      "answer": "Yes. Many banks and NBFCs accept eligible under-construction properties as collateral, provided the project is approved by the lender and all legal and technical requirements are met."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS - Loan Against Under Construction Property.",
+      "categorySlug": "under-construction-property",
+      "categoryName": "Loan Against Under Construction Property",
+      "question": "Can I continue construction after taking the loan?",
+      "answer": "Yes. Subject to the lender's conditions, you can continue construction while using the property as collateral."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS - Loan Against Under Construction Property.",
+      "categorySlug": "under-construction-property",
+      "categoryName": "Loan Against Under Construction Property",
+      "question": "Is the builder's approval important?",
+      "answer": "Yes. Many lenders require the builder or project to be approved. The lender also evaluates the legal status, construction progress, and project documentation before sanctioning the loan."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – OPEN PLOT MORTGAGE LOANS.",
+      "categorySlug": "open-plot-mortgage",
+      "categoryName": "Open Plot Mortgage Loans",
+      "question": "What is an Open Plot Mortgage Loan?",
+      "answer": "An Open Plot Mortgage Loan, also known as a Loan Against Plot, is a secured loan where you mortgage your vacant residential or commercial plot to obtain funds for business, personal, or other approved financial needs while retaining ownership of the land."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – OPEN PLOT MORTGAGE LOANS.",
+      "categorySlug": "open-plot-mortgage",
+      "categoryName": "Open Plot Mortgage Loans",
+      "question": "What types of plots are eligible for a mortgage loan?",
+      "answer": "Depending on the lender's policy, eligible plots may include:\n\nResidential Open Plots\n\nResidential Layout Plots\n\nCommercial Open Plots\n\nApproved Layout Plots\n\nDTCP / HMDA / RERA / Local Authority Approved Plots (where applicable)\n\nThe plot must have a clear legal title and satisfy the lender's legal and technical verification."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – OPEN PLOT MORTGAGE LOANS.",
+      "categorySlug": "open-plot-mortgage",
+      "categoryName": "Open Plot Mortgage Loans",
+      "question": "Can I construct a house on the mortgaged plot?",
+      "answer": "In many cases, yes, but you should obtain prior approval from the lender before starting construction. The lender's consent and compliance with the loan agreement are generally required."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – OPEN PLOT MORTGAGE LOANS.",
+      "categorySlug": "open-plot-mortgage",
+      "categoryName": "Open Plot Mortgage Loans",
+      "question": "Can I sell my plot during the loan tenure?",
+      "answer": "Yes, but the outstanding loan must generally be repaid or the lender's consent must be obtained before the property can be transferred to a new owner."
+    },
+    {
+      "sourceHeading": "LOANS-MORTGAGE LOANS – OPEN PLOT MORTGAGE LOANS.",
+      "categorySlug": "open-plot-mortgage",
+      "categoryName": "Open Plot Mortgage Loans",
+      "question": "Can I convert this loan into a Construction Loan later?",
+      "answer": "Yes. If you plan to build on the plot in the future, some lenders may allow you to refinance or convert the facility into a Construction Loan, subject to eligibility, property documents, and the lender's policy."
+    },
+    {
+      "sourceHeading": "PREFOSANOL LOANS :",
+      "categorySlug": "professional-loans",
+      "categoryName": "Professional Loans",
+      "question": "Who can apply for a Professional Loan?",
+      "answer": "A Professional Loan is available to qualified professionals such as Doctors, Chartered Accountants (CAs), Company Secretaries (CS), Cost Accountants (CMAs), Architects, Engineers, Lawyers, Dentists, Pharmacists, Physiotherapists, IT Consultants, Financial Consultants, and other licensed professionals, subject to the lender's eligibility criteria."
+    },
+    {
+      "sourceHeading": "PREFOSANOL LOANS :",
+      "categorySlug": "professional-loans",
+      "categoryName": "Professional Loans",
+      "question": "What is the Maximum Professional Loan Amount I Can Get?",
+      "answer": "The maximum Professional Loan amount depends on your profession, annual income, practice turnover, repayment capacity, credit (CIBIL) score, and the lender's eligibility criteria."
+    },
+    {
+      "sourceHeading": "PREFOSANOL LOANS :",
+      "categorySlug": "professional-loans",
+      "categoryName": "Professional Loans",
+      "question": "What Documents Are Required for a Professional Loan?",
+      "answer": "To apply for a Professional Loan, lenders generally require documents to verify your identity, income, professional qualification, and practice. The exact requirements may vary depending on the lender and your profession."
+    },
+    {
+      "sourceHeading": "PREFOSANOL LOANS :",
+      "categorySlug": "professional-loans",
+      "categoryName": "Professional Loans",
+      "question": "What is the Interest Rate on a Professional Loan?",
+      "answer": "The interest rate on a Professional Loan depends on your profession, income, years of practice, CIBIL score, loan amount, repayment capacity, and the lender's credit policy."
+    },
+    {
+      "sourceHeading": "PREFOSANOL LOANS :",
+      "categorySlug": "professional-loans",
+      "categoryName": "Professional Loans",
+      "question": "How Long Does Professional Loan Approval Take?",
+      "answer": "A Professional Loan is typically approved within 2 to 7 working days, depending on the lender, your eligibility, document verification, and credit assessment.\n\nFor pre-approved customers or professionals with an existing relationship with the lender, approval may be even faster."
+    },
+    {
+      "sourceHeading": "LOANS- PROFESONAL LOANS – CA LOANS :",
+      "categorySlug": "ca-loans",
+      "categoryName": "CA Loans",
+      "question": "Who Can Apply for a Chartered Accountant (CA) Loan?",
+      "answer": "A Chartered Accountant (CA) Loan is a specialized financing solution designed exclusively for qualified Chartered Accountants to help establish, expand, modernize, or manage their professional practice."
+    },
+    {
+      "sourceHeading": "LOANS- PROFESONAL LOANS – CA LOANS :",
+      "categorySlug": "ca-loans",
+      "categoryName": "CA Loans",
+      "question": "What is the Maximum CA Loan Amount I Can Get?",
+      "answer": "The maximum CA Loan amount depends on your professional income, years of practice, annual turnover, repayment capacity, CIBIL score, and the lender's eligibility criteria."
+    },
+    {
+      "sourceHeading": "LOANS- PROFESONAL LOANS – CA LOANS :",
+      "categorySlug": "ca-loans",
+      "categoryName": "CA Loans",
+      "question": "What Documents Are Required for a CA Loan?",
+      "answer": "To apply for a Chartered Accountant (CA) Loan, lenders generally require documents to verify your identity, professional qualification, income, and practice. The exact requirements may vary depending on the lender and loan amount."
+    },
+    {
+      "sourceHeading": "LOANS-PROFESONAL LOANS-DOCTOR LOANS:",
+      "categorySlug": "doctor-loans",
+      "categoryName": "Doctor Loans",
+      "question": "Who Can Apply for a Doctor Loan?",
+      "answer": "A Doctor Loan is a specialized financing solution designed exclusively for medical professionals to help establish, expand, modernize, or manage their medical practice."
+    },
+    {
+      "sourceHeading": "LOANS-PROFESONAL LOANS-DOCTOR LOANS:",
+      "categorySlug": "doctor-loans",
+      "categoryName": "Doctor Loans",
+      "question": "What is the Maximum Doctor Loan Amount I Can Get?",
+      "answer": "The maximum Doctor Loan amount depends on your medical qualification, years of practice, professional income, clinic or hospital turnover, repayment capacity, CIBIL score, and the lender's eligibility criteria."
+    },
+    {
+      "sourceHeading": "LOANS-PROFESONAL LOANS-DOCTOR LOANS:",
+      "categorySlug": "doctor-loans",
+      "categoryName": "Doctor Loans",
+      "question": "What Documents Are Required for a Doctor Loan?",
+      "answer": "To apply for a Doctor Loan, lenders generally require documents to verify your identity, medical qualification, professional practice, and financial profile. The exact requirements may vary depending on the lender and the loan amount."
+    },
+    {
+      "sourceHeading": "LOANS-PROFESONAL LOANS-DOCTOR LOANS:",
+      "categorySlug": "doctor-loans",
+      "categoryName": "Doctor Loans",
+      "question": "How Long Does Doctor Loan Approval Take?",
+      "answer": "A Doctor Loan is typically approved within 2 to 7 working days, depending on the lender, your eligibility, document verification, and credit assessment.\n\nFor pre-approved customers or doctors with an existing banking relationship, approval may be even faster."
+    },
+    {
+      "sourceHeading": "LOANS – BUSINESS LOAS:",
+      "categorySlug": "business-loans",
+      "categoryName": "Business Loans",
+      "question": "What is the Eligibility for a Business Loan?",
+      "answer": "Business Loan eligibility depends on your business profile, annual turnover, profitability, repayment capacity, CIBIL score, and the lender's credit policy. Both new and established businesses may qualify, subject to the lender's assessment."
+    },
+    {
+      "sourceHeading": "LOANS – BUSINESS LOAS:",
+      "categorySlug": "business-loans",
+      "categoryName": "Business Loans",
+      "question": "What is the Eligibility for a Business Loan?",
+      "answer": "Business Loan eligibility depends on your business profile, annual turnover, profitability, repayment capacity, CIBIL score, and the lender's credit policy. Both new and established businesses may qualify, subject to the lender's assessment."
+    },
+    {
+      "sourceHeading": "LOANS – BUSINESS LOAS:",
+      "categorySlug": "business-loans",
+      "categoryName": "Business Loans",
+      "question": "What is the Maximum Business Loan Amount I Can Get?",
+      "answer": "The maximum Business Loan amount depends on your business turnover, profitability, repayment capacity, CIBIL score, years in business, and the lender's credit policy."
+    },
+    {
+      "sourceHeading": "LOANS – BUSINESS LOAS:",
+      "categorySlug": "business-loans",
+      "categoryName": "Business Loans",
+      "question": "How Long Does Business Loan Approval Take?",
+      "answer": "A Business Loan is typically approved within 2 to 7 working days, depending on the lender, business profile, document verification, and credit assessment."
+    },
+    {
+      "sourceHeading": "LOANS – BUSINESS LOAS:",
+      "categorySlug": "business-loans",
+      "categoryName": "Business Loans",
+      "question": "Can I Get a Business Loan Without Collateral?",
+      "answer": "Yes. Many banks and NBFCs offer Unsecured Business Loans, which do not require you to pledge property, land, or any other asset as collateral. Approval is based on your business's financial strength, credit profile, repayment capacity, and the lender's eligibility criteria."
+    },
+    {
+      "sourceHeading": "LOANS – BUSINESS LOAS:",
+      "categorySlug": "business-loans",
+      "categoryName": "Business Loans",
+      "question": "What is the Interest Rate on a Business Loan?",
+      "answer": "The interest rate on a Business Loan depends on several factors, including your business turnover, profitability, CIBIL score, loan amount, repayment capacity, business vintage, and the lender's credit policy."
+    },
+    {
+      "sourceHeading": "LOANS- PERSONAL LOANS:",
+      "categorySlug": "personal-loans",
+      "categoryName": "Personal Loans",
+      "question": "What is the Eligibility for a Personal Loan?",
+      "answer": "Personal Loan eligibility depends on your income, employment type, age, CIBIL score, repayment capacity, and the lender's credit policy. Personal Loans are generally unsecured, meaning you usually do not need to provide collateral or security."
+    },
+    {
+      "sourceHeading": "LOANS- PERSONAL LOANS:",
+      "categorySlug": "personal-loans",
+      "categoryName": "Personal Loans",
+      "question": "What is the Maximum Personal Loan Amount I Can Get?",
+      "answer": "The maximum Personal Loan amount depends on your monthly income, employment type, CIBIL score, repayment capacity, work experience, and the lender's eligibility criteria."
+    },
+    {
+      "sourceHeading": "LOANS- PERSONAL LOANS:",
+      "categorySlug": "personal-loans",
+      "categoryName": "Personal Loans",
+      "question": "What Documents Are Required for a Personal Loan?",
+      "answer": "To apply for a Personal Loan, lenders generally require documents to verify your identity, address, income, and employment. The exact documents may vary depending on the lender and whether you are a salaried or self-employed applicant."
+    },
+    {
+      "sourceHeading": "LOANS- PERSONAL LOANS:",
+      "categorySlug": "personal-loans",
+      "categoryName": "Personal Loans",
+      "question": "How Long Does Personal Loan Approval Take?",
+      "answer": "A Personal Loan is typically approved within 24 hours to 7 working days, depending on the lender, your eligibility, documentation, credit assessment, and employment profile.\n\nFor pre-approved customers or applicants with an existing banking relationship, approval may be as fast as a few hours to 24 hours."
+    },
+    {
+      "sourceHeading": "PROPERTY MANAGEMENT : TAB",
+      "categorySlug": "property-management",
+      "categoryName": "Property Management",
+      "question": "How Do I List My Property for Sale with KLL?",
+      "answer": "Listing your property with KLL Financial & Marketing Services is quick, simple, and hassle-free. Our experienced property consultants help you connect with genuine buyers and manage the entire selling process from start to finish."
+    },
+    {
+      "sourceHeading": "PROPERTY MANAGEMENT : TAB",
+      "categorySlug": "property-management",
+      "categoryName": "Property Management",
+      "question": "Are the Properties You Show Verified?",
+      "answer": "Yes. At KLL Financial & Marketing Services, we strive to showcase verified properties by conducting preliminary checks on ownership, documentation, and property details before listing them. However, buyers should always complete their own legal due diligence before making a purchase."
+    },
+    {
+      "sourceHeading": "PROPERTY MANAGEMENT : TAB",
+      "categorySlug": "property-management",
+      "categoryName": "Property Management",
+      "question": "Do You Assist with Home Loans?",
+      "answer": "Yes. KLL Financial & Marketing Services provides end-to-end Home Loan assistance to help you finance your dream home with ease. We partner with 40+ leading Banks & NBFCs to help you compare loan options and choose the one that best suits your needs.\n\nWhether you're buying your first home, constructing a house, or transferring an existing loan, our experts guide you through every step of the process."
+    },
+    {
+      "sourceHeading": "PROPERTY MANAGEMENT : TAB",
+      "categorySlug": "property-management",
+      "categoryName": "Property Management",
+      "question": "How Long Does Property Registration Take?",
+      "answer": "The property registration process is usually completed on the same day once all required documents are verified and both the buyer and seller are present at the Sub-Registrar Office. However, the overall timeline—from document preparation to final registration—typically takes 3 to 15 working days, depending on the property's legal status and documentation."
+    },
+    {
+      "sourceHeading": "RESOURCES TAB :",
+      "categorySlug": "resources",
+      "categoryName": "Resources",
+      "question": "How Can I Check My Eligibility for a Home Loan?",
+      "answer": "Checking your Home Loan eligibility is quick and simple. Lenders evaluate several factors such as your income, age, employment type, CIBIL score, existing financial obligations, and the property's value before determining the loan amount you qualify for."
+    },
+    {
+      "sourceHeading": "RESOURCES TAB :",
+      "categorySlug": "resources",
+      "categoryName": "Resources",
+      "question": "What is the Minimum Income Required for a Personal Loan?",
+      "answer": "The minimum income required for a Personal Loan varies from one bank or NBFC to another. It depends on your employment type, city of residence, employer profile, repayment capacity, and the lender's credit policy."
+    },
+    {
+      "sourceHeading": "RESOURCES TAB :",
+      "categorySlug": "resources",
+      "categoryName": "Resources",
+      "question": "What Documents Are Required for Income Tax Return (ITR) Filing?",
+      "answer": "The documents required for Income Tax Return (ITR) filing depend on your income source and the ITR form applicable to you. Having the correct documents ready helps ensure accurate and timely filing."
+    },
+    {
+      "sourceHeading": "RESOURCES TAB :",
+      "categorySlug": "resources",
+      "categoryName": "Resources",
+      "question": "How Can I Save More Tax Legally?",
+      "answer": "You can legally reduce your tax liability by claiming eligible deductions, exemptions (where applicable), and choosing the most suitable tax regime based on your income and financial situation."
+    },
+    {
+      "sourceHeading": "RESOURCES TAB :",
+      "categorySlug": "resources",
+      "categoryName": "Resources",
+      "question": "How Do I Choose the Right Insurance Plan?",
+      "answer": "Choosing the right insurance plan depends on your age, income, family responsibilities, financial goals, and future needs. The best plan is one that provides adequate financial protection at an affordable premium."
+    },
+    {
+      "sourceHeading": "INSURANCES TAB :",
+      "categorySlug": "insurance",
+      "categoryName": "Insurance",
+      "question": "What is the Difference Between Term Insurance and Life Insurance?",
+      "answer": "Term Insurance and Life Insurance (Savings/Investment Plans) both provide financial protection, but they serve different purposes.\n\nTerm Insurance focuses on providing high life cover at an affordable premium.\n\nLife Insurance (Savings/Investment Plans) combines life cover with savings or investment benefits, helping you build wealth while staying insured."
+    },
+    {
+      "sourceHeading": "INSURANCES TAB :",
+      "categorySlug": "insurance",
+      "categoryName": "Insurance",
+      "question": "How Do I Choose the Right Insurance Plan?",
+      "answer": "Choosing the right insurance plan depends on your age, income, family responsibilities, financial goals, and future needs. The best plan is one that provides adequate financial protection while fitting your budget and long-term objectives."
+    },
+    {
+      "sourceHeading": "INSURANCES TAB :",
+      "categorySlug": "insurance",
+      "categoryName": "Insurance",
+      "question": "What Documents Are Required for Insurance?",
+      "answer": "The documents required for an insurance policy depend on the type of insurance (Life, Health, Term, Savings, etc.) and the insurer's underwriting guidelines. Generally, you'll need documents to verify your identity, address, age, income, and bank details."
+    },
+    {
+      "sourceHeading": "INSURANCES TAB :",
+      "categorySlug": "insurance",
+      "categoryName": "Insurance",
+      "question": "How Can I Claim Insurance?",
+      "answer": "Claiming an insurance policy is a straightforward process when you have the required documents and inform the insurance company on time. The exact process may vary depending on the type of claim (Death, Maturity, Health, Critical Illness, etc.) and the insurer."
+    }
+  ]
+}

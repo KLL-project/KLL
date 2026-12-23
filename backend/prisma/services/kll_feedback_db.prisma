@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/kll_feedback_db"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model CustomerFeedback {
+  id          String   @id @default(uuid()) @db.Char(36)
+  displayName String   @db.VarChar(120)
+  profession  String   @db.VarChar(30)
+  phone       String   @db.VarChar(40)
+  email       String   @db.VarChar(254)
+  feedback    String   @db.VarChar(300)
+  rating      Int
+  mediaId     String?  @db.Char(36)
+  consent     Boolean  @default(false)
+  status      String   @default("PENDING") @db.VarChar(20)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([status, createdAt])
+
+}
+
+model Testimonial {
+  id          String   @id @default(uuid()) @db.Char(36)
+  displayName String   @db.VarChar(120)
+  text        String   @db.VarChar(1000)
+  mediaId     String?  @db.Char(36)
+  consent     Boolean  @default(false)
+  status      String   @default("PENDING") @db.VarChar(20)
+  sortOrder   Int      @default(0)
+  updatedAt   DateTime @updatedAt
+  @@index([status, sortOrder])
+
+}

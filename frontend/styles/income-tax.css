@@ -1,0 +1,123 @@
+.income-tax-page{--tax-orange:#f45b0b;--tax-navy:#08254a;--tax-ink:#10213d;--tax-muted:#51627a;--tax-line:#e1e6ee;color:var(--tax-ink);padding-bottom:0}
+.income-tax-page svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.income-tax-hero{width:min(1440px,calc(100% - 48px));min-height:340px;margin:0 auto;display:grid;grid-template-columns:minmax(390px,.92fr) minmax(0,1.08fr);background:#fff7f1;overflow:hidden;border-radius:0 0 10px 10px}
+.income-tax-hero-copy{align-self:center;padding:26px 30px 28px clamp(34px,4.5vw,70px);position:relative;z-index:1}
+.income-tax-eyebrow{display:inline-block;font-size:11px;font-weight:800;color:var(--tax-orange);margin:0 0 8px;text-transform:uppercase;letter-spacing:.03em;background:#ffeadb;padding:5px 10px;border-radius:999px}
+.income-tax-hero h1{font-size:clamp(31px,2.75vw,41px);line-height:1.02;letter-spacing:-.035em;margin:0 0 9px;color:var(--tax-navy)}
+.income-tax-hero h1 em{font-style:normal;color:var(--tax-orange)}
+.income-tax-lead{max-width:475px;color:#253149;font-size:12px;line-height:1.5;margin:0 0 12px}
+.income-tax-promises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 14px;max-width:490px}
+.income-tax-promises>div{display:flex;align-items:center;gap:5px;min-width:0;color:var(--tax-orange)}
+.income-tax-promises svg{flex:0 0 20px;width:20px;height:20px}
+.income-tax-promises span{font-size:9px;line-height:1.2;font-weight:700;color:var(--tax-ink)}
+.income-tax-actions{display:flex;gap:9px;flex-wrap:wrap}
+.income-tax-actions .button{gap:8px;min-height:37px;padding:8px 13px;font-size:10px}
+.income-tax-actions .button svg,.income-tax-cta-actions .button svg{width:17px;height:17px}
+.income-tax-actions .button.outline{background:#fff;color:var(--tax-ink)}
+.income-tax-visual{position:relative;min-width:0;min-height:340px;display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,245px);align-items:stretch;gap:14px;padding:12px 14px 12px 0;background:linear-gradient(100deg,#fff7f1,#fff)}
+.income-tax-visual>img{position:relative;inset:auto;grid-column:1;grid-row:1;width:100%;height:100%;min-height:316px;object-fit:cover;object-position:34% center;border-radius:10px}
+.income-tax-visual:after{display:none}
+.income-tax-hero-form{position:relative;z-index:1;grid-column:2;grid-row:1;align-self:center;width:100%;margin:0;padding:14px 13px 12px;border:1px solid #e6eaf0;border-radius:10px;background:#fff;box-shadow:0 9px 26px rgba(8,25,53,.13)}
+.income-tax-hero-form h2{font-size:16px;line-height:1.18;color:var(--tax-ink);margin:0 0 3px}
+.income-tax-hero-form>p{font-size:9px;color:var(--tax-muted);margin:0 0 8px}
+.income-tax-hero-form form>label{display:grid;gap:3px;margin:0 0 6px;font-size:9px;font-weight:700;color:#27344b}
+.income-tax-hero-form input,.income-tax-hero-form select{height:29px;padding:5px 8px;font-size:10px;border-color:#dfe4ec;border-radius:5px}
+.income-tax-form-status{min-height:0;margin:0;color:#13733c;font-size:9px;line-height:1.35}
+.income-tax-form-status:not(:empty){margin:2px 0 6px}
+.income-tax-form-status.is-error{color:#b42318}
+.income-tax-hero-form .button{width:100%;height:32px;padding:7px 8px;font-size:10px;gap:6px}
+.income-tax-hero-form .button span{font-size:15px;line-height:1}
+.income-tax-form-assurance{display:flex;justify-content:space-between;gap:5px;margin-top:7px;color:#168346;font-size:8px;font-weight:700;white-space:nowrap}
+.income-tax-form-assurance span:last-child{color:#334055}
+.income-tax-highlights{position:relative;z-index:2;width:min(1360px,calc(100% - 64px));margin:-10px auto 0;padding:10px 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid #edf0f4;border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(8,25,53,.07)}
+.income-tax-highlights>div{display:flex;align-items:center;justify-content:center;gap:7px;padding:2px 8px;border-right:1px solid var(--tax-line);min-width:0}
+.income-tax-highlights>div:last-child{border-right:0}
+.income-tax-highlights svg{width:22px;height:22px;flex:0 0 22px;color:var(--tax-orange)}
+.income-tax-highlights span{display:grid;gap:1px;line-height:1.2}
+.income-tax-highlights strong{font-size:9px;white-space:nowrap}
+.income-tax-highlights small{font-size:8px;color:var(--tax-muted)}
+.income-tax-section,.income-tax-feature-pair,.income-tax-proof-grid,.income-tax-cta{width:min(1360px,calc(100% - 64px));margin-left:auto;margin-right:auto}
+.income-tax-section{padding:15px 0 13px}
+.income-tax-heading{margin:0 0 9px}
+.income-tax-heading h2,.income-tax-proof-grid h2{font-size:16px;line-height:1.25;margin:0;color:var(--tax-navy)}
+.income-tax-heading>p{font-size:9px;color:var(--tax-muted);margin:2px 0 0}
+.income-tax-heading.centered{text-align:center}
+.income-tax-service-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.income-tax-service-card{position:relative;min-height:135px;padding:0 8px 8px;border:1px solid var(--tax-line);border-radius:8px;background:#fff;box-shadow:0 3px 10px rgba(8,25,53,.045);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.income-tax-service-card>img{width:calc(100% + 16px);height:57px;flex:0 0 57px;object-fit:cover;object-position:center 43%;margin:0 -8px 5px}
+.income-tax-service-card:nth-child(1)>img{object-position:50% 28%}
+.income-tax-service-card:nth-child(4)>img{object-position:center 16%}
+.income-tax-service-card:nth-child(5)>img{object-position:center 17%}
+.income-tax-icon{position:absolute;top:44px;left:8px;display:grid;place-items:center;width:26px;height:26px;color:var(--tax-orange);margin:0;border:2px solid white;border-radius:50%;background:#fff;box-shadow:0 2px 6px #08192d20}
+.income-tax-icon svg{width:18px;height:18px}
+.income-tax-service-card h3{font-size:10px;line-height:1.2;min-height:0;margin:1px 0 4px;color:var(--tax-ink)}
+.income-tax-service-card p{font-size:8px;line-height:1.35;color:var(--tax-muted);margin:0 0 5px;flex:1}
+.income-tax-service-card>a{font-size:8px;font-weight:700;color:var(--tax-orange)}
+.income-tax-feature-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+.income-tax-benefits,.income-tax-documents{min-height:132px;border-radius:9px;overflow:hidden;position:relative}
+.income-tax-benefits{background:var(--tax-navy);color:#fff}
+.income-tax-benefits>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.35}
+.income-tax-benefits-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,25,52,.97) 0%,rgba(5,25,52,.9) 58%,rgba(5,25,52,.1) 100%)}
+.income-tax-benefits-copy{position:relative;z-index:1;padding:13px 16px;max-width:78%}
+.income-tax-benefits h2,.income-tax-documents h2{font-size:14px;line-height:1.2;margin:0 0 7px}
+.income-tax-benefits ul,.income-tax-documents ul{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+.income-tax-benefits li,.income-tax-documents li{display:flex;align-items:center;gap:6px;font-size:8px;line-height:1.2}
+.income-tax-benefits li svg{width:12px;height:12px;flex:0 0 12px;color:#ff7a27;background:#fff;border-radius:50%;padding:2px;stroke-width:2.4}
+.income-tax-documents{background:#fff3e9;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:13px 15px}
+.income-tax-documents>div{position:relative;z-index:1}
+.income-tax-documents h2{color:var(--tax-navy)}
+.income-tax-documents li{gap:6px;font-weight:700;color:#26334b}
+.income-tax-documents li svg{width:12px;height:12px;flex:0 0 12px;color:var(--tax-orange)}
+.income-tax-documents>img{width:100%;height:105px;object-fit:cover;object-position:center;border-radius:7px;mix-blend-mode:multiply}
+.income-tax-process-section{padding:14px 0 15px}
+.income-tax-process-section .income-tax-heading{margin-bottom:9px}
+.income-tax-process{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:10px 8px;margin:0;border-radius:9px;background:#fff5ee}
+.income-tax-process li{position:relative;text-align:center;padding:0 7px}
+.income-tax-process li:not(:last-child):after{content:"➜";position:absolute;top:19px;right:-10px;color:var(--tax-orange);font-size:13px}
+.income-tax-process-icon{width:33px;height:33px;display:grid;place-items:center;margin:0 auto 3px;border:0;border-radius:50%;background:#fff;color:var(--tax-orange)}
+.income-tax-process-icon svg{width:20px;height:20px;stroke-width:1.7}
+.income-tax-process li>b{position:absolute;top:-8px;left:calc(50% + 9px);width:13px;height:13px;border-radius:50%;display:grid;place-items:center;background:var(--tax-orange);color:#fff;font-size:8px}
+.income-tax-process h3{font-size:9px;line-height:1.2;margin:4px 0 2px;color:var(--tax-ink)}
+.income-tax-process p{font-size:8px;line-height:1.3;color:var(--tax-muted);margin:0 auto;max-width:140px}
+.income-tax-proof-grid{display:grid;grid-template-columns:.74fr 1.3fr 1.08fr;gap:10px;margin-top:0}
+.income-tax-proof-grid>article{min-width:0;padding:11px;border:1px solid var(--tax-line);border-radius:9px;background:#fff;box-shadow:0 3px 10px rgba(8,25,53,.04)}
+.income-tax-proof-grid h2{font-size:12px;margin:0 0 8px}
+.income-tax-trust-items{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.income-tax-trust-items>div{display:flex;align-items:center;gap:5px}
+.income-tax-trust-items svg{width:20px;height:20px;flex:0 0 20px;color:var(--tax-orange)}
+.income-tax-trust-items span{display:grid;line-height:1.2}
+.income-tax-trust-items b{font-size:8px}
+.income-tax-trust-items small{font-size:7px;color:var(--tax-muted)}
+.income-tax-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.income-tax-review-grid>article{min-width:0;padding:7px;border:1px solid #edf0f4;border-radius:7px}
+.income-tax-review-grid>p{grid-column:1/-1;margin:0;padding:10px;border-radius:6px;background:#fff6ee;color:var(--tax-muted);font-size:9px}
+.income-tax-stars{color:var(--tax-orange);font-size:10px;letter-spacing:1px;line-height:1}
+.income-tax-review-grid p{min-height:35px;margin:5px 0;font-size:8px;line-height:1.35;color:#48556b}
+.income-tax-review-person{display:flex;align-items:center;gap:6px}
+.income-tax-review-person img{width:23px;height:23px;object-fit:cover;border-radius:50%}
+.income-tax-review-person span{display:grid;line-height:1.2}
+.income-tax-review-person b{font-size:8px}
+.income-tax-review-person small{font-size:7px;color:var(--tax-muted)}
+.income-tax-faq-heading{display:flex;justify-content:space-between;align-items:start;gap:7px}
+.income-tax-faq-heading a{font-size:8px;white-space:nowrap;font-weight:700;color:var(--tax-ink)}
+.income-tax-faq-list{display:grid;gap:4px}
+.income-tax-faq-list details{border:1px solid #e8ebf0;border-radius:5px;background:#fff;padding:6px 8px}
+.income-tax-faq-list summary{font-size:8px;line-height:1.3;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.income-tax-faq-list summary::-webkit-details-marker{display:none}
+.income-tax-faq-list summary:after{content:"⌄";font-size:13px;line-height:9px;color:var(--tax-ink);transition:transform .15s ease}
+.income-tax-faq-list details[open] summary:after{transform:rotate(180deg)}
+.income-tax-faq-list p{margin:7px 0 0;font-size:9px;color:var(--tax-muted);line-height:1.4;white-space:pre-line}
+.income-tax-cta{margin-top:12px;margin-bottom:0;min-height:62px;display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:12px;padding:8px 17px;border-radius:9px;background:var(--tax-navy);color:#fff;overflow:hidden}
+.income-tax-cta-art{height:52px;align-self:end;overflow:hidden;border-radius:7px 7px 0 0}
+.income-tax-cta-art img{width:100%;height:100%;object-fit:cover;object-position:50% 39%;mix-blend-mode:screen}
+.income-tax-cta h2{font-size:14px;line-height:1.2;margin:0 0 2px}
+.income-tax-cta p{font-size:9px;margin:0}
+.income-tax-cta-actions{display:flex;gap:8px;flex-wrap:wrap}
+.income-tax-cta-actions .button{display:inline-flex;gap:6px;min-height:31px;padding:7px 10px;font-size:8px;box-shadow:none}
+.income-tax-cta-actions .button.outline{border:0;background:#f45b0b;color:#fff}
+.income-tax-cta-actions .button.white{color:var(--tax-navy)}
+.income-tax-cta-actions .button.white svg{color:#18aa5b}
+@media(min-width:1500px){.income-tax-hero{width:min(1440px,calc(100% - 88px))}.income-tax-section,.income-tax-feature-pair,.income-tax-proof-grid,.income-tax-cta{width:min(1360px,calc(100% - 104px))}.income-tax-highlights{width:min(1360px,calc(100% - 104px))}}
+@media(max-width:1050px){.income-tax-hero{width:calc(100% - 32px);grid-template-columns:minmax(310px,.9fr) minmax(0,1.1fr)}.income-tax-hero-copy{padding-left:26px;padding-right:18px}.income-tax-hero h1{font-size:clamp(29px,3.3vw,36px)}.income-tax-visual{grid-template-columns:minmax(0,1fr) minmax(190px,220px);gap:9px;padding-right:10px}.income-tax-highlights,.income-tax-section,.income-tax-feature-pair,.income-tax-proof-grid,.income-tax-cta{width:calc(100% - 36px)}.income-tax-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.income-tax-service-card{min-height:142px}.income-tax-proof-grid{grid-template-columns:1fr 1.2fr}.income-tax-faq{grid-column:1/-1}.income-tax-faq-list{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.income-tax-hero{width:100%;grid-template-columns:1fr;min-height:auto;border-radius:0}.income-tax-hero-copy{padding:25px 18px 16px}.income-tax-hero h1{font-size:32px}.income-tax-lead{font-size:12px;margin-bottom:10px}.income-tax-promises{gap:5px;margin:11px 0}.income-tax-promises>div{gap:4px}.income-tax-promises span{font-size:8px}.income-tax-actions .button{flex:1 1 145px;justify-content:center}.income-tax-visual{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(210px,58vw,270px) auto;gap:0;min-height:0;padding:0 14px 14px;background:#fff7f1}.income-tax-visual>img{grid-column:1;grid-row:1;width:100%;height:100%;min-height:0;object-position:35% center;border-radius:8px 8px 0 0}.income-tax-hero-form{grid-column:1;grid-row:2;align-self:start;width:100%;max-width:none;margin:0;padding:15px;border-radius:0 0 9px 9px}.income-tax-hero-form h2{font-size:16px}.income-tax-highlights{width:calc(100% - 26px);margin-top:-4px;padding:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.income-tax-highlights>div{justify-content:flex-start;padding:8px;border-right:0;border-bottom:1px solid var(--tax-line)}.income-tax-highlights>div:nth-last-child(-n+2){border-bottom:0}.income-tax-highlights strong{font-size:9px}.income-tax-highlights small{font-size:8px}.income-tax-section,.income-tax-feature-pair,.income-tax-proof-grid,.income-tax-cta{width:calc(100% - 26px)}.income-tax-section{padding:18px 0 13px}.income-tax-heading h2{font-size:16px}.income-tax-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.income-tax-service-card{min-height:140px;padding-bottom:8px}.income-tax-service-card>img{height:62px;flex-basis:62px}.income-tax-icon{top:49px}.income-tax-service-card h3{font-size:10px}.income-tax-service-card p{font-size:8px}.income-tax-feature-pair{grid-template-columns:1fr;gap:9px}.income-tax-benefits,.income-tax-documents{min-height:135px}.income-tax-benefits-copy{max-width:90%;padding:13px}.income-tax-documents{grid-template-columns:1.15fr .85fr;padding:13px}.income-tax-documents>img{height:110px}.income-tax-process{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 8px;padding:12px 6px}.income-tax-process li:not(:last-child):after{display:none}.income-tax-process-section{padding:14px 0}.income-tax-proof-grid{grid-template-columns:1fr}.income-tax-proof-grid>article{padding:12px}.income-tax-faq{grid-column:auto}.income-tax-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.income-tax-review-grid p{font-size:10px}.income-tax-faq-list{grid-template-columns:1fr}.income-tax-faq-list summary{font-size:10px;padding:1px 0}.income-tax-faq-list p{font-size:10px}.income-tax-cta{grid-template-columns:58px 1fr;gap:7px 10px;padding:10px 12px}.income-tax-cta-art{height:48px;grid-row:1/3}.income-tax-cta h2{font-size:13px}.income-tax-cta p{font-size:8px}.income-tax-cta-actions{grid-column:1/-1}.income-tax-cta-actions .button{flex:1 1 140px;justify-content:center}.income-tax-page+.site-footer{margin-top:20px}}
+@media(max-width:420px){.income-tax-hero h1{font-size:29px}.income-tax-promises svg{width:18px;height:18px;flex-basis:18px}.income-tax-promises span{font-size:7px}.income-tax-service-card h3{font-size:9px}.income-tax-service-card p{font-size:7px}.income-tax-documents{grid-template-columns:1fr .65fr;padding:11px}.income-tax-documents h2{font-size:13px}.income-tax-documents li{font-size:7px}.income-tax-documents>img{height:105px}.income-tax-review-grid{grid-template-columns:1fr}.income-tax-review-grid>article{display:block}.income-tax-review-grid p{min-height:0;font-size:10px}.income-tax-review-person b{font-size:10px}}

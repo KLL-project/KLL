@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/kll_content_db"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model ServiceItem {
+  id        String   @id @default(uuid()) @db.Char(36)
+  slug      String   @unique @db.VarChar(120)
+  name      String   @db.VarChar(160)
+  blurb     String   @db.VarChar(500)
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  updatedAt DateTime @updatedAt
+  @@index([active, sortOrder])
+
+}
+
+model Blog {
+  id          String    @id @default(uuid()) @db.Char(36)
+  slug        String    @unique @db.VarChar(180)
+  title       String    @db.VarChar(240)
+  category    String    @db.VarChar(100)
+  content     String    @db.LongText
+  status      String    @default("DRAFT") @db.VarChar(20)
+  publishedAt DateTime?
+  seoTitle    String?   @db.VarChar(240)
+  seoDescription String? @db.VarChar(500)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  images      BlogImage[]
+  @@index([status, publishedAt])
+
+}
+
+model BlogCategory {
+  id        String   @id @default(uuid()) @db.Char(36)
+  slug      String   @unique @db.VarChar(100)
+  name      String   @db.VarChar(120)
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+
+}
+
+model BlogImage {
+  id         String   @id @default(uuid()) @db.Char(36)
+  blogId     String   @db.Char(36)
+  mediaId    String   @db.Char(36)
+  sortOrder  Int      @default(0)
+  blog       Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  @@index([blogId, sortOrder])
+
+}
+
+model WebsitePage {
+  slug      String   @id @db.VarChar(120)
+  content   Json
+  published Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+}
