@@ -17,7 +17,7 @@ for (const name of schemas) {
   const migrationDir = resolve(folder, 'migrations/20261221000000_init');
   await mkdir(migrationDir, { recursive: true });
   const databaseEnv = { ...process.env, DATABASE_URL: `mysql://${encodeURIComponent(migrationUser)}:${encodeURIComponent(migrationPassword)}@${host}:${port}/${name}` };
-  const diff = spawnSync(process.execPath, [cli, 'migrate', 'diff', '--from-empty', '--to-schema-datamodel', schema, '--script'], { encoding: 'utf8', env: databaseEnv });
+  const diff = spawnSync(process.execPath, [cli, 'migrate', 'diff', '--from-empty', '--to-schema', schema, '--script'], { encoding: 'utf8', env: databaseEnv });
   if (diff.status !== 0) throw new Error(`Could not create ${name} migration: ${diff.stderr || diff.stdout}`);
   await writeFile(resolve(migrationDir, 'migration.sql'), diff.stdout);
   const lockPath = resolve(folder, 'migrations/migration_lock.toml');
