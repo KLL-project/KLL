@@ -16,6 +16,8 @@ mvn -f backend/spring-backend/pom.xml clean package
 bash backend/spring-backend/start-services.sh
 ```
 
+For Ubuntu server deployment, use [the deployment runbook](deployment/DEPLOY_ON_UBUNTU.md). It builds React and all Spring services, installs systemd units, and verifies the gateway and frontend. Copy `backend/.env.example` to `/etc/kll/kll.env` and fill in the server's database credentials and unique secrets first. Never commit the real environment file.
+
 Configure Java services through a protected environment file. Production values do not belong in Git. The current React entry hosts the existing KLL page renderer while route templates are migrated to individual React components.
 
 ## Status

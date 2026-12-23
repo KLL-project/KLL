@@ -1,0 +1,17 @@
+[Unit]
+Description=KLL static frontend preview
+After=network.target
+
+[Service]
+Type=simple
+User=kll
+Group=kll
+WorkingDirectory=/opt/kll/app
+ExecStart=/usr/bin/npm --prefix frontend run preview -- --host 127.0.0.1 --port 4173 --strictPort
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

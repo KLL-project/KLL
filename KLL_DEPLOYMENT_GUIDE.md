@@ -9,28 +9,11 @@
 
 ## Ubuntu 24.04 setup
 
-Install Java 21, Maven, Node.js 20+, npm, Nginx, curl and MySQL client tools. The MySQL server must already contain the nine schemas and `kll_app` and `kll_migrator` accounts. Do not reuse an unrelated application database account.
+Follow [deployment/DEPLOY_ON_UBUNTU.md](deployment/DEPLOY_ON_UBUNTU.md) for copyable clone, build, environment, systemd, firewall and health-check commands. Required tools are Java 21, Maven, Node.js 20.19+ or 22.12+, npm, curl and systemd. MySQL must already contain the nine schemas and dedicated `kll_app` and `kll_migrator` accounts. The setup does not create accounts, seed users or change permissions.
 
-```bash
-git clone --branch main https://github.com/KLL-project/KLL-Frontend.git /opt/kll/app
-cd /opt/kll/app
-npm ci --prefix frontend
-npm --prefix frontend run build
-mvn -f backend/spring-backend/pom.xml -DskipTests package
-```
+The checked-in service configs baseline existing non-empty Prisma schemas at Flyway V1. Partner baselines at V2 because the V2 columns are already in its existing schema. Media uses its existing Flyway V1/V2 history unchanged. Fresh empty schemas still run their normal V1 migrations. Back up all schemas before first service startup.
 
-Create a protected server environment file outside the repository with `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_APP_USER`, `MYSQL_APP_PASSWORD`, `MYSQL_MIGRATION_USER`, `MYSQL_MIGRATION_PASSWORD`, `JWT_ACCESS_SECRET` and `KLL_MEDIA_STORAGE_DIR`. Use unique random secrets and restrict file permissions to the service account.
-
-Install the service account and systemd unit from `deployment/systemd/kll-spring.service.example`. Set the working directory to the clone and `KLL_ENV_FILE` to the protected environment file.
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now kll-spring
-sudo systemctl status kll-spring --no-pager
-curl -fsS http://127.0.0.1:5100/actuator/health/readiness
-```
-
-Configure Nginx to serve `/opt/kll/app/frontend/dist`, use `/index.html` as the SPA fallback and proxy `/api/` to `http://127.0.0.1:5100`. Enable TLS for the production domain. Keep ports `5101`–`5109` private.
+The setup starts the frontend preview on port 4173 and the gateway on loopback port 5100. For a production domain, use the provided Nginx example to proxy `/api/` to port 5100 and frontend requests to 4173, then add TLS. Keep ports 5100–5109 private to the host.
 
 ## Development
 
