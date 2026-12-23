@@ -2,9 +2,9 @@
 
 ## Active API runtime
 
-The active API is the Java 21 Spring Boot gateway at `http://127.0.0.1:5100` (loopback only). The React frontend uses same-origin `/api/` requests; Vite proxies these requests to the gateway on port 5100 during development. The nine domain services listen privately on ports 5101–5109.
+The active API is the Java 21 Spring Boot gateway at `http://127.0.0.1:5100` (loopback only). The React frontend uses same-origin `/api/` requests; Vite proxies those requests to the gateway on port 5100 during development. Nine domain services listen privately on ports 5101–5109.
 
-The API keeps the existing versioned `/api/v1` contract. The gateway routes identity/auth, enquiries, loan eligibility, EMI, content, FAQ, feedback/testimonials, partners/rates and media to their corresponding Spring services. Route ownership and implementation are in `backend/spring-backend/gateway` and each domain module. Unknown `/api/v1` routes return 404.
+The API retains the versioned `/api/v1` contract. The gateway routes identity/auth, enquiries, loan eligibility, EMI, content, FAQ, feedback/testimonials, partners/rates and media to Spring services. Route ownership and request/response validation are defined in `backend/spring-backend/gateway` and each domain module. Unknown `/api/v1` routes return 404.
 
 ## Health
 
@@ -13,8 +13,6 @@ The API keeps the existing versioned `/api/v1` contract. The gateway routes iden
 
 ## Database behavior
 
-Each service connects to its own KLL MySQL schema. Spring Boot starts Flyway with `MYSQL_MIGRATION_USER` / `MYSQL_MIGRATION_PASSWORD`; application queries use `MYSQL_APP_USER` / `MYSQL_APP_PASSWORD`. SQL migrations are checked in under each module's `src/main/resources/db/migration/` directory. Do not use Prisma or the former Node migration commands.
+Each service connects to its own KLL MySQL schema. Spring Boot starts Flyway with `MYSQL_MIGRATION_USER` and `MYSQL_MIGRATION_PASSWORD`; application queries use `MYSQL_APP_USER` and `MYSQL_APP_PASSWORD`. SQL migrations are checked in under each module's `src/main/resources/db/migration/` directory.
 
-## API contract notes
-
-Request and response DTOs, validation and access checks are defined in the Spring controllers. This document describes the active runtime and does not claim every former Node admin workflow has parity. Before a production cutover, exercise each controller operation and role against the deployed MySQL schemas. Do not seed permissions or roles without approved client data.
+This document does not claim every former admin workflow has parity. Exercise each controller operation and role against staging MySQL before production.

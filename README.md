@@ -1,31 +1,23 @@
-# KLL Financial & Marketing Services
+# KLL Project Architecture
 
 ## Application layout
 
-- `frontend/` is the React 19 + Vite frontend. Vite uses Node.js/npm for development and builds; there is no Node API server in the active runtime.
-- `backend/spring-backend/` contains ten Java 21 Spring Boot services: gateway, identity, enquiry, loan, EMI, content, FAQ, feedback, partner and media.
-- The gateway listens on `5100`; domain services listen on `5101`–`5109` on loopback. The frontend and admin use same-origin `/api/` requests.
-- Each Spring service owns one MySQL schema and applies its Flyway migrations at startup. Runtime and migration MySQL accounts are separate.
-- `backend/` also contains the former Node implementation for transition/reference. Root scripts do not build or start those Node APIs.
+- `frontend/`: React 19 application built with Vite. The frontend build uses Node.js/npm; no Node API service is shipped or started.
+- `backend/spring-backend/`: ten Java 21 Spring Boot services (gateway plus identity, enquiry, loan, EMI, content, FAQ, feedback, partner and media).
+- MySQL 8 stores nine service-owned schemas. Flyway migrations live with their Spring service modules.
+- The gateway listens on port 5100; domain services use loopback ports 5101–5109. Nginx serves `frontend/dist` and proxies `/api/` to the gateway.
 
-## Local development
-
-Install Java 21, Maven, Node.js 20+ and MySQL 8. Configure the nine schema URLs, application and migration credentials, JWT secrets, media path and public origin in a local `backend/.env`.
-
-Build the frontend and Java backend separately:
+## Build and run
 
 ```bash
 npm ci --prefix frontend
-npm run build
+npm --prefix frontend run build
 mvn -f backend/spring-backend/pom.xml clean package
-```
-
-Start Spring Boot services:
-
-```bash
 bash backend/spring-backend/start-services.sh
 ```
 
-For Vite development, start the Java services first, then run `npm run frontend:dev`. Vite proxies `/api/` to the Spring gateway on port `5100`.
+Configure Java services through a protected environment file. Production values do not belong in Git. The current React entry hosts the existing KLL page renderer while route templates are migrated to individual React components.
 
-For deployment requirements, database setup, Nginx and systemd configuration, see [KLL Deployment Guide](KLL_DEPLOYMENT_GUIDE.md). The current React mount preserves the existing approved page templates while they are migrated into individual React components; it does not claim that every page template has already been rewritten as JSX.
+## Status
+
+React/Vite and all ten Spring Boot modules build successfully. MySQL startup, complete route parity, role/permission acceptance, browser regression after the framework transition, production TLS/storage, and rollback restore remain unverified. Do not claim production readiness or switch live traffic until those checks pass.

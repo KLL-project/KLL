@@ -1,9 +1,19 @@
 # KLL Java backend
 
-The active backend is under `spring-backend/` and contains ten Java 21 Spring Boot services. The API gateway is port `5100`; services are bound to loopback ports `5101`–`5109`.
+This directory contains the Java 21 Spring Boot backend under `spring-backend/`. It includes the gateway and nine domain services. No Node API source, Prisma schemas, or Node service supervisor is retained here.
 
-Build with `mvn -f spring-backend/pom.xml clean package`. Run on Linux with `bash spring-backend/start-services.sh`. That script reads the KLL runtime configuration, supplies JDBC settings to the Java processes, and waits for all readiness endpoints.
+Build with:
 
-Flyway owns schema creation and updates. Each service has its SQL migrations in `spring-backend/<service>/src/main/resources/db/migration/`. Runtime services use the restricted `kll_app` account; Flyway uses the separate `kll_migrator` account.
+```bash
+mvn -f spring-backend/pom.xml clean package
+```
 
-Other top-level files in this folder are from the previous Node implementation. They are not referenced by the root build or start commands and are retained only during the backend transition.
+Run on Linux with:
+
+```bash
+bash spring-backend/start-services.sh
+```
+
+The launcher reads database, JWT and media settings from the protected environment file and waits for all ten readiness endpoints. Runtime queries use `MYSQL_APP_USER`; Flyway uses `MYSQL_MIGRATION_USER`. Each service applies the SQL migrations in its own `src/main/resources/db/migration/` folder.
+
+Node/npm is used by the separate React frontend toolchain only.
