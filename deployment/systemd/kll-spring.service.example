@@ -1,0 +1,19 @@
+[Unit]
+Description=KLL Spring Boot microservices
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=kll
+Group=kll
+WorkingDirectory=/opt/kll/app
+Environment=KLL_ENV_FILE=/etc/kll/kll.env
+ExecStart=/bin/bash /opt/kll/app/backend/spring-backend/start-services.sh
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

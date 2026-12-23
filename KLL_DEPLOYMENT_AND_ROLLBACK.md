@@ -1,40 +1,42 @@
 # KLL Deployment and Rollback
 
-## Current preparation status — 2026-12-23
+## Runtime
 
-The root `npm start` now points to `backend/scripts/start-production.mjs`, which validates required settings and checks all nine MySQL schemas using read-only `SELECT 1` before starting services. `npm run start:check` performs those checks without starting services. Node media storage now honors `KLL_MEDIA_STORAGE_DIR`; production configuration must set it to persistent storage outside the release directory.
+- Frontend: React + Vite static build in `frontend/dist`.
+- Backend: Java 21 Spring Boot gateway and nine Spring services under `backend/spring-backend`.
+- Database: MySQL 8; Flyway applies the checked-in SQL migrations at service startup.
+- Node.js is used only as the React/Vite build toolchain. No Node API process is part of the active runtime.
 
-`prepare-release.ps1` builds the static frontend and Node services, runs the local preflight, and creates a timestamped archive plus SHA-256 file under `releases/`. The archive excludes `.env`, local enquiry data, database backups, uploads and `node_modules`. It targets the current static frontend + Node API deployment, not the Spring shadow stack.
+## Build
 
-Production is still not accepted or deployed. The server OS/hostname/TLS and secret-manager settings are unknown; admin QA login is blocked; isolated database restore is unverified; and the requested React + Vite + Spring runtime is not the application currently integrated with the public site.
+```bash
+npm ci --prefix frontend
+npm --prefix frontend run build
+mvn -f backend/spring-backend/pom.xml clean package
+```
 
-Production release and traffic cutover have not been authorized. Use only after acceptance and explicit approval.
+Deploy `frontend/dist`, the ten Spring Boot JARs, the launcher, and the Nginx/systemd configuration. Keep the runtime environment file outside the repository at `/etc/kll/kll.env`, owned by the service account and mode `0600`.
 
-The Spring Boot 4.2.1 migration runs in shadow on 5100–5109; Identity, Enquiry, FAQ, Content, Feedback, Partner and Media route groups use Java to differing tested scopes, and the Node gateway remains the frontend entry. All ten Java readiness checks passed after Media changes. Media multipart upload and lifecycle checks passed twice through the gateway. Media uses local disk and has not passed production storage durability acceptance. Do not retire Node or point the website to Spring until the remaining API, security and data migration tests pass. Flyway is disabled on the source databases.
+Required runtime settings: `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_APP_USER`, `MYSQL_APP_PASSWORD`, `MYSQL_MIGRATION_USER`, `MYSQL_MIGRATION_PASSWORD`, `JWT_ACCESS_SECRET`, and `KLL_MEDIA_STORAGE_DIR`. Use nine already provisioned KLL schemas and a restricted app account. Do not put production values in Git.
 
-## Deployment
+## Start and health check
 
-Current branch verification is documented in `KLL_TEST_REPORT.md`. Latest backup output: `backend/run/backups/final`; its nine SQL files are non-empty and SHA-256 recorded in `manifest.json`. A restore rehearsal has not passed because a separate restore-only account and explicit confirmation are still required. Do not treat backup creation as restore verification.
+```bash
+sudo systemctl enable --now kll-spring
+sudo systemctl status kll-spring --no-pager
+curl -fsS http://127.0.0.1:5100/actuator/health/readiness
+```
 
-1. Record application revisions and environment variable names without secret values.
-2. Verify all ten readiness endpoints and the externally managed MySQL connection.
-3. Back up all nine KLL databases to encrypted, access-controlled storage.
-4. Restore the backup to staging and verify it. Rehearse reviewed migrations there first.
-5. Build/deploy app artifacts behind HTTPS, then run health, API and browser smoke checks.
-6. Enable traffic only with explicit approval and monitor logs and database errors.
+Nginx should serve `frontend/dist` and proxy `/api/` to `http://127.0.0.1:5100`. Keep backend ports `5101`–`5109` private. Enable HTTPS before public service.
 
 ## Rollback
 
-1. Route traffic to the prior frontend artifact or disable the new gateway proxy route.
-2. If needed, stop KLL Node services with `stop-all-services.ps1`; this does not manage MySQL.
-3. Restore prior app artifacts/configuration, start services, and run `health-check.ps1`.
-4. Restore a database backup only under an approved recovery decision; restore overwrites current data and requires a maintenance window.
+1. Restore the previous frontend artifact and the matching Spring JAR set.
+2. Restart `kll-spring` and check gateway and service readiness.
+3. Restore a database backup only under an approved recovery decision; restoring overwrites current data.
 
-## MySQL backup / restore command shape
+Back up all nine schemas and rehearse restore in isolated schemas before launch. No production traffic cutover is performed by these scripts.
 
-Use installed MySQL 8 client tools and an operator-protected option file. Never put passwords in command arguments or shell history. Test restore on a disposable/staging target first.
+## Current verification limits
 
-```text
-mysqldump --defaults-extra-file=<protected-option-file> --host=<mysql-host> --port=<mysql-port> --single-transaction --databases kll_identity_db kll_enquiry_db kll_loan_db kll_calculator_db kll_content_db kll_faq_db kll_feedback_db kll_partner_db kll_media_db > <protected-backup-file>
-mysql --defaults-extra-file=<protected-option-file> --host=<mysql-host> --port=<mysql-port> < <protected-backup-file>
-```
+The frontend production build and Spring Maven build have passed locally. Live Spring-to-server-MySQL startup, end-to-end browser QA, secure deployment configuration, and production traffic cutover have not been verified here. The React entry currently hosts the existing KLL renderer while its page templates are migrated into React components.

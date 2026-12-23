@@ -1,4 +1,4 @@
-const apiBase = ['localhost', '127.0.0.1'].includes(location.hostname) ? `${location.protocol}//${location.hostname}:5000` : location.origin;
+const apiBase = location.origin;
 const apiUrl = (path) => new URL(path, apiBase).toString();
 const tokenKey = 'kll-admin-access';
 const refreshKey = 'kll-admin-refresh';

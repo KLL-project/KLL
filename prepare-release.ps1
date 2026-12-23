@@ -1,4 +1,4 @@
-﻿param([string]$ReleaseId = (Get-Date -Format 'yyyyMMdd-HHmmss'))
+param([string]$ReleaseId = (Get-Date -Format 'yyyyMMdd-HHmmss'))
 $ErrorActionPreference = 'Stop'
 if ($ReleaseId -notmatch '^[A-Za-z0-9._-]+$') { throw 'ReleaseId may contain only letters, numbers, dot, underscore and hyphen.' }
 $root = (Resolve-Path -LiteralPath $PSScriptRoot).Path
@@ -6,56 +6,44 @@ $releaseRoot = Join-Path $root 'releases'
 $stageRoot = Join-Path $releaseRoot $ReleaseId
 $stage = Join-Path $stageRoot 'KLL'
 $archive = Join-Path $releaseRoot "KLL-$ReleaseId.zip"
-if (Test-Path -LiteralPath $stageRoot) { throw "Release staging folder already exists: $stageRoot" }
-if (Test-Path -LiteralPath $archive) { throw "Release archive already exists: $archive" }
+if (Test-Path $stageRoot) { throw "Release staging folder already exists: $stageRoot" }
+if (Test-Path $archive) { throw "Release archive already exists: $archive" }
 
-Write-Output 'Building static frontend...'
-& npm.cmd run build
+Write-Output 'Building React frontend...'
+& npm.cmd --prefix frontend ci
+if ($LASTEXITCODE -ne 0) { throw 'React dependency installation failed.' }
+& npm.cmd --prefix frontend run build
 if ($LASTEXITCODE -ne 0) { throw 'Frontend build failed.' }
-Write-Output 'Building Node API services and Prisma clients...'
-& npm.cmd run backend:node-build
-if ($LASTEXITCODE -ne 0) { throw 'Node backend build failed.' }
-Write-Output 'Checking local runtime configuration and MySQL read connectivity...'
-& npm.cmd run start:check
-if ($LASTEXITCODE -ne 0) { throw 'Environment or MySQL preflight failed; no archive was created.' }
+Write-Output 'Building Spring Boot services...'
+& .\build-all-services.ps1
+if ($LASTEXITCODE -ne 0) { throw 'Spring Boot build failed.' }
 
-$required = @(
-  'frontend\dist\index.html', 'backend\dist\services\gateway.js',
-  'backend\generated\kll_identity_db', 'backend\generated\kll_faq_db',
-  'backend\package.json', 'backend\package-lock.json', 'backend\.env.example'
-)
-foreach ($relative in $required) {
-  if (-not (Test-Path -LiteralPath (Join-Path $root $relative))) { throw "Required build output is missing: $relative" }
+New-Item -ItemType Directory -Force -Path (Join-Path $stage 'frontend\dist'), (Join-Path $stage 'backend\spring-backend') | Out-Null
+Copy-Item -LiteralPath (Join-Path $root 'frontend\dist\*') -Destination (Join-Path $stage 'frontend\dist') -Recurse
+foreach ($service in @('gateway','identity','enquiry','loan','emi','content','faq','feedback','partner','media')) {
+  $servicePath = Join-Path $root "backend\spring-backend\$service"
+  New-Item -ItemType Directory -Force -Path (Join-Path $stage "backend\spring-backend\$service\target") | Out-Null
+  $jar = Join-Path $servicePath "target\kll-$service-service-1.0.0-SNAPSHOT.jar"
+  if (-not (Test-Path $jar)) { throw "Spring service artifact is missing: $jar" }
+  Copy-Item -LiteralPath $jar -Destination (Join-Path $stage "backend\spring-backend\$service\target")
 }
-
-New-Item -ItemType Directory -Force -Path $stage | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $stage 'frontend'), (Join-Path $stage 'backend') | Out-Null
-Copy-Item -LiteralPath (Join-Path $root 'frontend\dist') -Destination (Join-Path $stage 'frontend\dist') -Recurse
-Copy-Item -LiteralPath (Join-Path $root 'backend\dist') -Destination (Join-Path $stage 'backend\dist') -Recurse
-Copy-Item -LiteralPath (Join-Path $root 'backend\generated') -Destination (Join-Path $stage 'backend\generated') -Recurse
-Copy-Item -LiteralPath (Join-Path $root 'backend\package.json') -Destination (Join-Path $stage 'backend\package.json')
-Copy-Item -LiteralPath (Join-Path $root 'backend\package-lock.json') -Destination (Join-Path $stage 'backend\package-lock.json')
-Copy-Item -LiteralPath (Join-Path $root 'backend\.env.example') -Destination (Join-Path $stage 'backend\.env.example')
-Copy-Item -LiteralPath (Join-Path $root 'package.json') -Destination (Join-Path $stage 'package.json')
-foreach ($file in @('README.md','KLL_DEPLOYMENT_GUIDE.md','KLL_DEPLOYMENT_AND_ROLLBACK.md','KLL_API_DOCUMENTATION.md','KLL_SECURITY_REVIEW.md','KLL_TEST_REPORT.md','start-all-services.ps1','stop-all-services.ps1','restart-all-services.ps1','health-check.ps1')) {
-  $path = Join-Path $root $file
-  if (Test-Path -LiteralPath $path) { Copy-Item -LiteralPath $path -Destination (Join-Path $stage $file) }
-}
+Copy-Item -LiteralPath (Join-Path $root 'backend\spring-backend\start-services.sh') -Destination (Join-Path $stage 'backend\spring-backend')
 Copy-Item -LiteralPath (Join-Path $root 'deployment') -Destination $stage -Recurse
-
+foreach ($file in @('README.md','KLL_DEPLOYMENT_GUIDE.md','KLL_DEPLOYMENT_AND_ROLLBACK.md')) {
+  Copy-Item -LiteralPath (Join-Path $root $file) -Destination $stage
+}
 $manifest = [ordered]@{
   releaseId = $ReleaseId
   preparedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
-  frontend = 'static vanilla JavaScript/HTML/CSS'
-  api = 'Node.js/TypeScript services'
-  includesLocalEnvironment = $false
+  frontend = 'React + Vite static build'
+  backend = 'Java 21 Spring Boot microservices'
+  includesEnvironmentSecrets = $false
   includesDatabaseRowsOrBackups = $false
-  includesUploads = $false
   productionTrafficChanged = $false
 }
 $manifest | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $stage 'RELEASE-MANIFEST.json') -Encoding utf8
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $archive -CompressionLevel Optimal
 $hash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
 "SHA256 $hash" | Set-Content -LiteralPath "$archive.sha256" -Encoding ascii
-Write-Output "Staging archive created: $archive"
+Write-Output "Release package: $archive"
 Write-Output "SHA-256: $hash"

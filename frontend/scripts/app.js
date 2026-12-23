@@ -1,7 +1,7 @@
 import { siteConfig, services } from './config.js';
 import { loanPages, renderLoanPage, renderAllLoansPage } from './loan-pages.js';
 
-const apiBase = ['localhost', '127.0.0.1'].includes(location.hostname) ? `${location.protocol}//${location.hostname}:5000` : location.origin;
+const apiBase = location.origin;
 const apiUrl = (path) => new URL(path, apiBase).toString();
 async function gatewayRequest(path, options = {}) {
   const response = await fetch(apiUrl(path), { ...options, headers: { 'content-type': 'application/json', ...(options.headers || {}) } });
@@ -9,7 +9,8 @@ async function gatewayRequest(path, options = {}) {
   if (!response.ok) throw new Error(payload.error || 'Request could not be completed. Please try again.');
   return payload;
 }
-const app = document.querySelector('#app');
+let app;
+let commitMarkup;
 const nav = [['Home', '#/'], ['Loans', '#/services'], ['Insurance', '#/insurance'], ['Income Tax', '#/income-tax'], ['Real Estate', '#/real-estate'], ['Calculators', '#/calculators'], ['Resources', '#/resources'], ['About Us', '#/about'], ['Contact Us', '#/contact']];
 const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const service = (slug) => services.find((item) => item.slug === slug);
@@ -844,7 +845,7 @@ function render() {
   document.body.classList.toggle('route-property-services', ['/property-management', '/real-estate'].includes(route));
   document.body.classList.toggle('route-insurance', route === '/insurance');
   const content = loanPage ? renderLoanPage(loanPage) : allLoans ? renderAllLoansPage() : route === '/' ? home() : route === '/eligibility' ? eligibilityPage() : route === '/interest-rates' ? interestRatesPage() : route === '/feedback' ? feedbackPage() : route.startsWith('/blog/') ? blogArticlePage() : route === '/services' ? servicesHub() : item ? servicePage(item) : route === '/insurance' ? insurancePage() : route === '/income-tax' ? incomeTaxPage() : ['/property-management', '/real-estate'].includes(route) ? propertyServicesPage() : route === '/contact' ? contactPage() : route === '/about' ? about() : route === '/resources' ? resources() : route === '/faq' ? faq() : route === '/privacy' ? simplePage('Privacy Policy', 'We use the details you share to respond to this enquiry.') : route === '/terms' ? simplePage('Terms and Conditions', 'Please contact our team if you have questions about our services.') : home();
-  app.innerHTML = header() + content + footer() + '<a class="whatsapp-float" href="' + siteConfig.whatsappHref + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.5 28.5l6.3-1.6A12.7 12.7 0 1 0 16 3.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.1 9.4c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.3 2.6 4.1 6.4 5.6 3.2 1.3 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.8-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.3-.4.4-.6.1-.2 0-.5 0-.6-.1-.2-.8-2-1.1-2.7Z" fill="currentColor"/></svg></a>';
+  commitMarkup(header() + content + footer() + '<a class="whatsapp-float" href="' + siteConfig.whatsappHref + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.5 28.5l6.3-1.6A12.7 12.7 0 1 0 16 3.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.1 9.4c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.6 1.5 3.9c.2.3 2.6 4.1 6.4 5.6 3.2 1.3 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.8-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.3-.4.4-.6.1-.2 0-.5 0-.6-.1-.2-.8-2-1.1-2.7Z" fill="currentColor"/></svg></a>');
   applyHomeScale();
   const menuButton = document.querySelector('.menu-button');
   const primaryNav = document.querySelector('#primary-nav');
@@ -867,6 +868,16 @@ function applyHomeScale() {
   const main = app.querySelector(':scope > main');
   if (main) main.style.marginBottom = enabled ? `${main.offsetHeight * 0.2}px` : '';
 }
-window.addEventListener('resize', applyHomeScale);
-window.addEventListener('hashchange', render);
-render();
+export function mountSite(container, renderMarkup) {
+  app = container;
+  commitMarkup = renderMarkup;
+  window.addEventListener('resize', applyHomeScale);
+  window.addEventListener('hashchange', render);
+  render();
+  return () => {
+    window.removeEventListener('resize', applyHomeScale);
+    window.removeEventListener('hashchange', render);
+    app = undefined;
+    commitMarkup = undefined;
+  };
+}

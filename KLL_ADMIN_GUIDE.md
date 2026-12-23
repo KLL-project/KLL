@@ -1,25 +1,15 @@
 # KLL Admin Guide
 
-## Local access
+## Access
 
-The admin app is served at `http://127.0.0.1:5500/admin-login.html`; gateway docs are at `http://127.0.0.1:5000/docs`. Provision users through the local admin workflow or environment-based setup. Do not put credentials in source, reports or chat.
+The React admin app is served at `/admin-login.html` and `/admin.html`. In development, start Spring Boot first, then run `npm run frontend:dev`; Vite proxies `/api/` to the Spring gateway at port `5100`.
 
-## Available modules
+## Active backend
 
-- Enquiries: list/search, update status and notes, export currently loaded records (API cap 500).
-- FAQ and blog: list and manage drafts/publication; repeated imported FAQ occurrences are preserved as separate records.
-- Content pages, services and loan products: admin CRUD screens/API. About and ITR still need dedicated field/public-page integration.
-- Partners and rates: CRUD, ordering and publication; partner publication requires source and verification date. Public rate filtering requires source, verification and effective dates.
-- Media: upload/list/moderate/delete. Customer photos require consent and approval before public serving.
-- Users: SUPER_ADMIN can create/delete users and assign supported role names.
+Admin authentication, enquiry management, FAQs, content, feedback/testimonials, partners, media and loan operations are implemented in the Spring services under `backend/spring-backend`. The gateway is port `5100`; domain services are loopback-only ports `5101`–`5109`.
 
-## Authorization limits
+The existing frontend renderer is hosted by React while page templates are being migrated to JSX. Do not start the former Node API supervisor. Root start/stop/health PowerShell scripts delegate to the Spring service scripts.
 
-Protected API middleware checks active database user and current role assignments. `SUPER_ADMIN` manages users; content, enquiry and review modules check their corresponding roles. Authorization still uses role-name checks and broad admin bypasses; database `RolePermission` records are not authoritative. Keep access to trusted local users and do not treat this as complete production-grade permission administration.
+## Roles and production checks
 
-Access tokens are currently held in sessionStorage. Moving refresh tokens to HttpOnly cookies is a production requirement.
-
-## Spring migration environment
-
-The Java services are available for local shadow checks at ports 5100–5109. The Java gateway routes FAQ public/admin operations to Java; other unmigrated CMS/admin routes still forward to original Node processes. FAQ admin APIs require a signed access token carrying CONTENT_MANAGER, ADMIN or SUPER_ADMIN. The visible admin dashboard still uses Node. Use `build-all-services.ps1`, `start-spring-services.ps1`, `health-check-spring.ps1`, `restart-spring-services.ps1`, and `stop-spring-services.ps1` for Java shadow processes. These scripts do not stop Node or MySQL.
-
+Spring service authorization must be checked against the approved database role and permission assignments. Do not seed or alter the permission matrix without approval. Validate admin login, role denial, enquiry CRUD, moderation and media access against staging MySQL before launch. This guide does not claim full admin permission parity or production readiness.

@@ -1,72 +1,52 @@
-﻿# KLL Deployment Guide
+# KLL Deployment Guide
 
-Date: 2026-12-23
+## Runtime architecture
 
-## Release status
+- Frontend: React 19 + Vite, built to `frontend/dist` and served as static files by Nginx.
+- Backend: ten Java 21 Spring Boot services. The API gateway listens on `127.0.0.1:5100`; identity, enquiry, loan, EMI, content, FAQ, feedback, partner and media use `5101`–`5109`.
+- Database: MySQL 8 with nine KLL schemas. Flyway applies each service’s SQL migrations at startup.
+- Node.js is used only by Vite/npm to build and serve the frontend during development. No Node API service is used by this runtime.
 
-This guide prepares the current app for a staging server. It does not deploy or switch production traffic. The active frontend is a static vanilla JavaScript/HTML/CSS build, and the active APIs are the ten Node.js services. The Spring Boot services are a separate shadow implementation; the frontend is not integrated with them. This is not the requested React + Vite + Spring production architecture, so production approval remains blocked.
+## Ubuntu 24.04 setup
 
-The workspace deployment archive is intentionally separated from live data. It excludes `.env`, local enquiry JSON, database backups, uploads, logs, and `node_modules`.
+Install Java 21, Maven, Node.js 20+, npm, Nginx, curl and MySQL client tools. The MySQL server must already contain the nine schemas and the `kll_app` and `kll_migrator` accounts described in the database setup instructions. Do not reuse an unrelated application’s database account.
 
-## Server requirements
+Clone and build:
 
-- Node.js 20+ and npm.
-- Reachable MySQL 8 with all nine existing KLL schemas and an operator-approved service account.
-- HTTPS reverse proxy / static web server (Nginx or IIS with ARR and URL Rewrite).
-- Persistent media directory outside the release folder, included in backups.
-- Secret manager or protected operator workflow to create `backend/.env` on the server.
-
-Java 21 and Maven are required only for building/testing the separate Spring shadow project. Those JARs are not the active production API target.
-
-## Build and stage
-
-From the repository root:
-
-```powershell
-npm.cmd run build
-npm.cmd run backend:node-build
-npm.cmd run start:check
-powershell.exe -ExecutionPolicy Bypass -File .\prepare-release.ps1
+```bash
+git clone --branch main https://github.com/KLL-project/KLL-Frontend.git /opt/kll/app
+cd /opt/kll/app
+npm ci --prefix frontend
+npm run build
+mvn -f backend/spring-backend/pom.xml clean package
 ```
 
-The release script repeats the builds and preflight, then writes an archive under `releases/`. The verified bundle prepared on 2026-12-23 is `releases/KLL-staging-20261223.zip` (262,191,439 bytes; SHA-256 `502ED335FFCFD556D13D5394D1D4D05437BA9E939D5A6F0CD497E85CEAC3CA96`). It does not provision or migrate the database. Install Node dependencies on the server from the backend lockfile; the archive includes compiled service code and generated Prisma clients.
+Create a protected server environment file, outside the public repository, containing `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_APP_USER`, `MYSQL_APP_PASSWORD`, `MYSQL_MIGRATION_USER`, `MYSQL_MIGRATION_PASSWORD`, `JWT_ACCESS_SECRET`, `PUBLIC_ORIGIN` and `KLL_MEDIA_STORAGE_DIR`. Use unique random secrets and your actual HTTPS domain in `PUBLIC_ORIGIN`. Keep the env file readable by the service account only.
 
-## Server configuration
+Install the service account and systemd unit from `deployment/systemd/kll-spring.service.example`. Set its working directory to the clone path and `KLL_ENV_FILE` to the protected environment file. The unit starts all ten Java services and restarts the group if a service exits.
 
-1. Extract the archive to a versioned application directory.
-2. Create `backend/.env` from the variable names in `backend/.env.example` using server-specific secret values. Never copy the workspace `.env`.
-3. Set `NODE_ENV=production`, distinct random JWT secrets (at least 32 characters), all nine database URLs, HTTPS `PUBLIC_ORIGIN`, and `KLL_MEDIA_STORAGE_DIR` to persistent storage outside the release directory.
-4. Install runtime dependencies with `npm.cmd ci --prefix backend --omit=dev` (Windows) or `npm ci --prefix backend --omit=dev` (Linux).
-5. Run `npm.cmd run start:check` / `npm run start:check`. It validates configuration and performs read-only `SELECT 1` checks against all nine databases.
-6. Start services with `npm.cmd start` / `npm start`. The launcher checks the same prerequisites and starts the Node supervisor.
-7. Configure the static host to serve `frontend/dist`, use `index.html` as the SPA fallback, and proxy `/api/` to `127.0.0.1:5000` without removing the `/api` prefix. Do not expose ports 5001–5009.
-8. Configure TLS at the web server/load balancer and run `health-check.ps1` (Windows) or check all nine `/ready` routes plus `/api/v1/health` from the host.
-9. Run the staging browser/API smoke suite before any production approval.
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now kll-spring
+sudo systemctl status kll-spring --no-pager
+curl -fsS http://127.0.0.1:5100/api/v1/health
+```
 
-Example web-server templates are under `deployment/`. Replace all example domains and certificate paths before use.
+Configure Nginx to serve `/opt/kll/app/frontend/dist`, use `/index.html` as the SPA fallback and proxy `/api/` to `http://127.0.0.1:5100` without removing the `/api` prefix. Apply TLS for the real domain. The Nginx and IIS examples are under `deployment/`; replace their domain and certificate paths before use. Keep ports `5101`–`5109` private.
 
-## Database safety
+## Vite development
 
-- Do not run `db:provision` against established databases.
-- Do not run migrations or `db:import-existing` as part of routine release startup.
-- Take an encrypted backup, rehearse restore to isolated staging schemas, and verify row counts and application behavior before production maintenance.
-- Do not change MySQL grants or seed role/permission records without approval.
-- A valid admin acceptance account is required before release sign-off; the current local QA login returned 401.
+Start Spring services, then run `npm run frontend:dev` from the repository root. Vite listens on port `5173` and proxies `/api/` to gateway port `5100`.
 
-## Health and rollback
+## Database and rollback
 
-For a staging failure, stop the new Node supervisor, route the staging proxy back to the previous static/API artifact, restore its environment configuration, restart it, then verify readiness and smoke tests. Do not restore a database unless an approved recovery decision calls for it; restoring overwrites data.
+The Spring services run Flyway migrations using the migration account, scoped to their individual KLL schemas. Runtime queries use the separate CRUD account. Do not run the former Node/Prisma provisioning or migration commands. Back up the nine databases and rehearse restore to isolated schemas before production release. Do not change permission assignments or seed roles without explicit approval.
 
-Useful commands on Windows: `restart-all-services.ps1`, `stop-all-services.ps1`, and `health-check.ps1`. On Linux, use the configured service manager to restart or stop the Node launcher; do not run multiple supervisors on the same ports.
+For application rollback, restore the prior frontend artifact and Spring JARs, then restart `kll-spring`. Restore a database only as part of an approved recovery plan; that overwrites current data.
 
-## Go-live blockers
+## Current limitations
 
-- Current runtime is not React + Vite + Spring Boot, and no production Java cutover has been accepted.
-- Admin QA account is rejected; complete role and permission workflows are unverified in the current pass.
-- Isolated backup restore rehearsal has not passed.
-- Role-permission assignments are not authoritative across services.
-- Production media durability/security acceptance and complete end-to-end security review remain open.
-- The exact server OS, domain, TLS configuration, and secret-management integration have not been supplied, so this workspace cannot configure or deploy to a specific server yet.
-
-No production deployment or traffic cutover has been performed.
-
+- The React mount currently preserves the approved page renderer while page templates are migrated to individual React components; a complete JSX rewrite is not finished.
+- Admin login and role acceptance were previously blocked by missing/invalid QA credentials. Verify those workflows against the new schemas before production sign-off.
+- The current server IP setup is HTTP and development-mode. Use a domain with TLS and production secrets before public launch.
+- No production traffic cutover has occurred.
