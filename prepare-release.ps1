@@ -19,7 +19,9 @@ Write-Output 'Building Spring Boot services...'
 if ($LASTEXITCODE -ne 0) { throw 'Spring Boot build failed.' }
 
 New-Item -ItemType Directory -Force -Path (Join-Path $stage 'frontend\dist'), (Join-Path $stage 'backend\spring-backend') | Out-Null
-Copy-Item -LiteralPath (Join-Path $root 'frontend\dist\*') -Destination (Join-Path $stage 'frontend\dist') -Recurse
+Get-ChildItem -LiteralPath (Join-Path $root 'frontend\dist') -Force | Copy-Item -Destination (Join-Path $stage 'frontend\dist') -Recurse
+Copy-Item -LiteralPath (Join-Path $root 'frontend\package.json') -Destination (Join-Path $stage 'frontend')
+Copy-Item -LiteralPath (Join-Path $root 'frontend\package-lock.json') -Destination (Join-Path $stage 'frontend')
 foreach ($service in @('gateway','identity','enquiry','loan','emi','content','faq','feedback','partner','media')) {
   $servicePath = Join-Path $root "backend\spring-backend\$service"
   New-Item -ItemType Directory -Force -Path (Join-Path $stage "backend\spring-backend\$service\target") | Out-Null
@@ -28,6 +30,7 @@ foreach ($service in @('gateway','identity','enquiry','loan','emi','content','fa
   Copy-Item -LiteralPath $jar -Destination (Join-Path $stage "backend\spring-backend\$service\target")
 }
 Copy-Item -LiteralPath (Join-Path $root 'backend\spring-backend\start-services.sh') -Destination (Join-Path $stage 'backend\spring-backend')
+Copy-Item -LiteralPath (Join-Path $root 'backend\.env.example') -Destination (Join-Path $stage 'backend')
 Copy-Item -LiteralPath (Join-Path $root 'deployment') -Destination $stage -Recurse
 foreach ($file in @('README.md','KLL_DEPLOYMENT_GUIDE.md','KLL_DEPLOYMENT_AND_ROLLBACK.md')) {
   Copy-Item -LiteralPath (Join-Path $root $file) -Destination $stage

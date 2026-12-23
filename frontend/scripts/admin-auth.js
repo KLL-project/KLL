@@ -4,13 +4,28 @@ const tokenKey = 'kll-admin-access';
 const refreshKey = 'kll-admin-refresh';
 const setTokens = (tokens) => { sessionStorage.setItem(tokenKey, tokens.accessToken); if (tokens.refreshToken) sessionStorage.setItem(refreshKey, tokens.refreshToken); };
 const clearTokens = () => { sessionStorage.removeItem(tokenKey); sessionStorage.removeItem(refreshKey); };
+const serviceUnavailable = 'The admin service is unavailable. Start the local Spring Boot services and make sure the gateway is healthy on port 5100.';
+
+async function readApiJson(response) {
+  const body = await response.text();
+  if (!body.trim()) {
+    if (!response.ok) throw new Error(serviceUnavailable);
+    return {};
+  }
+  try {
+    return JSON.parse(body);
+  } catch {
+    if (!response.ok) throw new Error(serviceUnavailable);
+    throw new Error('The admin service returned an invalid response.');
+  }
+}
 
 async function refreshSession() {
   const refreshToken = sessionStorage.getItem(refreshKey);
   if (!refreshToken) return false;
   const response = await fetch(apiUrl('/api/v1/auth/refresh'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken }) });
   if (!response.ok) { clearTokens(); return false; }
-  setTokens(await response.json());
+  setTokens(await readApiJson(response));
   return true;
 }
 
@@ -49,9 +64,9 @@ document.querySelector('#login-form')?.addEventListener('submit', async (event) 
   error.textContent = ''; button.disabled = true;
   try {
     const response = await fetch(apiUrl('/api/v1/auth/login'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
-    const result = await response.json();
+    const result = await readApiJson(response);
     if (!response.ok) throw new Error(result.error || 'Sign-in failed.');
     setTokens(result); location.replace('admin.html');
-  } catch (problem) { error.textContent = problem.message || 'Could not reach the admin API. Please try again.'; }
+  } catch (problem) { error.textContent = problem instanceof TypeError ? serviceUnavailable : (problem.message || serviceUnavailable); }
   finally { button.disabled = false; }
 });

@@ -46,6 +46,18 @@ sudo KLL_ENV_FILE=/etc/kll/kll.env bash deployment/install-systemd.sh
 
 The build script creates `frontend/dist` and all ten Spring service JARs. The installer creates `kll-spring` and `kll-frontend` systemd units, starts them, and waits for local health checks. Spring uses the restricted app user for runtime operations and the migration user for Flyway.
 
+### Install a prepared release archive
+
+The Windows `prepare-release.ps1` script creates a ZIP containing `frontend/dist`, the frontend package manifests, all ten Spring JARs, and the deployment scripts. Verify the accompanying SHA-256 file before extracting the archive into `/opt/kll/app`. Then install the frontend runtime dependencies and configure `/etc/kll/kll.env` as described above:
+
+```bash
+cd /opt/kll/app
+npm ci --prefix frontend
+sudo KLL_ENV_FILE=/etc/kll/kll.env bash deployment/install-systemd.sh
+```
+
+The archive does not include environment secrets, database rows, or backups. Keep the package and checksum together when transferring it.
+
 ## 5. Open the smoke-test frontend
 
 For a direct IP smoke test on port 4173:
