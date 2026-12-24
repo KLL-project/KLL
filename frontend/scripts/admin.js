@@ -153,6 +153,23 @@ function exportCsv() {
 }
 
 const htmlText = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const mediaPreviewUrls = new Set();
+function releaseMediaPreviews() {
+  for (const url of mediaPreviewUrls) URL.revokeObjectURL(url);
+  mediaPreviewUrls.clear();
+}
+async function addMediaPreview(cell, id, label = 'Uploaded photo') {
+  if (!id) { cell.textContent = '—'; return; }
+  const response = await window.kllAdminRequest(`/api/v1/media/${encodeURIComponent(id)}`);
+  if (!response.ok) { cell.textContent = 'Preview unavailable'; return; }
+  const url = URL.createObjectURL(await response.blob());
+  if (!cell.isConnected) { URL.revokeObjectURL(url); return; }
+  mediaPreviewUrls.add(url);
+  const link = document.createElement('a');
+  link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.className = 'admin-media-preview';
+  const image = document.createElement('img'); image.src = url; image.alt = label; image.loading = 'lazy';
+  link.append(image); cell.replaceChildren(link);
+}
 const adminCall = async (path, options) => {
   const response = await window.kllAdminRequest(path, options);
   const body = response.status === 204 ? {} : await response.json().catch(() => ({}));
@@ -279,11 +296,13 @@ async function loadReviews() {
   renderReviews(feedbackResult.feedback, testimonialResult.testimonials);
 }
 function renderReviews(feedback, testimonials) {
+  releaseMediaPreviews();
   const feedbackRows = document.getElementById('feedback-rows'); const testimonialRows = document.getElementById('testimonial-rows'); feedbackRows.replaceChildren(); testimonialRows.replaceChildren();
   feedback.forEach((item) => {
     const row = document.createElement('tr');
-    row.innerHTML = `<td></td><td>${htmlText(item.profession)}</td><td>${item.rating}/5</td><td></td><td>${htmlText(item.status)}</td><td><button type="button" data-review-action="edit">Edit</button> <button type="button" data-review-action="approve">Approve</button> <button type="button" data-review-action="reject">Reject</button> <button type="button" data-review-action="delete">Delete</button></td>`;
-    row.cells[0].textContent = `${item.displayName} · ${item.email} · ${item.phone}`; row.cells[3].textContent = item.feedback;
+    row.innerHTML = '<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><button type="button" data-review-action="edit">Edit</button> <button type="button" data-review-action="approve">Approve</button> <button type="button" data-review-action="reject">Reject</button> <button type="button" data-review-action="delete">Delete</button></td>';
+    row.cells[0].textContent = `${item.displayName} · ${item.email} · ${item.phone}`; row.cells[1].textContent = item.profession || '—'; row.cells[2].textContent = `${item.rating}/5`; row.cells[4].textContent = item.consent ? 'Yes' : 'No'; row.cells[5].textContent = item.feedback; row.cells[6].textContent = item.status;
+    addMediaPreview(row.cells[3], item.mediaId, `Photo from ${item.displayName}`).catch(() => { row.cells[3].textContent = 'Preview unavailable'; });
     row.querySelector('[data-review-action="edit"]').addEventListener('click', () => editReview('feedback', item));
     row.querySelector('[data-review-action="approve"]').addEventListener('click', () => moderateReview('feedback', item.id, { status: 'APPROVED' }));
     row.querySelector('[data-review-action="reject"]').addEventListener('click', () => moderateReview('feedback', item.id, { status: 'REJECTED' }));
@@ -291,8 +310,9 @@ function renderReviews(feedback, testimonials) {
   });
   testimonials.forEach((item) => {
     const row = document.createElement('tr');
-    row.innerHTML = `<td></td><td></td><td>${item.consent ? 'Yes' : 'No'}</td><td>${htmlText(item.status)}</td><td><button type="button" data-review-action="edit">Edit</button> <button type="button" data-review-action="approve">Approve</button> <button type="button" data-review-action="reject">Reject</button> <button type="button" data-review-action="delete">Delete</button></td>`;
-    row.cells[0].textContent = item.displayName; row.cells[1].textContent = item.text;
+    row.innerHTML = '<td></td><td></td><td></td><td></td><td></td><td><button type="button" data-review-action="edit">Edit</button> <button type="button" data-review-action="approve">Approve</button> <button type="button" data-review-action="reject">Reject</button> <button type="button" data-review-action="delete">Delete</button></td>';
+    row.cells[0].textContent = item.displayName; row.cells[2].textContent = item.text; row.cells[3].textContent = item.consent ? 'Yes' : 'No'; row.cells[4].textContent = item.status;
+    addMediaPreview(row.cells[1], item.mediaId, `Photo from ${item.displayName}`).catch(() => { row.cells[1].textContent = 'Preview unavailable'; });
     row.querySelector('[data-review-action="edit"]').addEventListener('click', () => editReview('testimonial', item));
     row.querySelector('[data-review-action="approve"]').addEventListener('click', () => moderateReview('testimonial', item.id, { status: 'APPROVED' }));
     row.querySelector('[data-review-action="reject"]').addEventListener('click', () => moderateReview('testimonial', item.id, { status: 'REJECTED' }));
@@ -328,8 +348,49 @@ partnerType.addEventListener('change', () => loadPartners().catch((e) => setCmsE
 // Reuse the JSON editor for partner/rate records while keeping publication checks on the service.
 jsonForm.addEventListener('submit', async (event) => { if (!['partners','rates'].includes(jsonMode)) return; event.preventDefault(); event.stopImmediatePropagation(); let item; try { item = JSON.parse(jsonForm.elements.json.value); } catch { document.getElementById('json-edit-status').textContent = 'Enter valid JSON.'; return; } const id = jsonForm.elements.id.value; const path = jsonMode === 'rates' ? '/api/v1/interest-rates' : '/api/v1/partners'; try { await adminCall(`${path}${id ? `/${id}` : ''}`, { method: id ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) }); jsonDialog.close(); await loadPartners(); } catch (e) { document.getElementById('json-edit-status').textContent = e.message; } }, { capture: true });
 
-async function loadMedia() { const result = await adminCall('/api/v1/admin/media'); const body = document.getElementById('media-rows'); body.replaceChildren(); result.media.forEach((item) => { const row = document.createElement('tr'); row.innerHTML = '<td></td><td></td><td></td><td></td><td></td><td></td>'; row.cells[0].textContent = item.originalName; row.cells[1].textContent = item.kind; row.cells[2].textContent = `${Math.ceil(item.sizeBytes / 1024)} KB`; row.cells[3].textContent = item.consent ? 'Yes' : 'No'; row.cells[4].textContent = item.status; if (item.kind === 'CUSTOMER_PHOTO' && item.status === 'PENDING') { const approve = document.createElement('button'); approve.textContent = 'Approve'; approve.addEventListener('click', async () => { await adminCall(`/api/v1/admin/media/${item.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'APPROVED' }) }); await loadMedia(); }); row.cells[5].append(approve); } const del = document.createElement('button'); del.textContent = 'Delete'; del.addEventListener('click', async () => { if (!confirm('Delete this media file?')) return; try { await adminCall(`/api/v1/media/${item.id}`, { method: 'DELETE' }); await loadMedia(); } catch (e) { setCmsError('media-empty', e); } }); row.cells[5].append(del); body.append(row); }); document.getElementById('media-empty').hidden = result.media.length > 0; }
-document.getElementById('media-upload-form').addEventListener('submit', async (event) => { event.preventDefault(); const form = event.currentTarget; const file = form.elements.file.files[0]; if (!file) return; const status = document.getElementById('media-upload-status'); const dataBase64 = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); }); try { await adminCall('/api/v1/media', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName: file.name, dataBase64 }) }); form.reset(); status.textContent = 'Uploaded'; await loadMedia(); } catch (e) { status.textContent = e.message; } });
+async function setMediaStatus(item, status) {
+  try {
+    await adminCall(`/api/v1/admin/media/${encodeURIComponent(item.id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status, consent: Boolean(item.consent) }) });
+    await loadMedia();
+  } catch (error) { setCmsError('media-empty', error); }
+}
+async function loadMedia() {
+  const result = await adminCall('/api/v1/admin/media');
+  releaseMediaPreviews();
+  const body = document.getElementById('media-rows'); body.replaceChildren();
+  result.media.forEach((item) => {
+    const row = document.createElement('tr'); row.innerHTML = '<td></td><td></td><td></td><td></td><td></td><td></td><td></td>';
+    addMediaPreview(row.cells[0], item.id, item.originalName).catch(() => { row.cells[0].textContent = 'Preview unavailable'; });
+    row.cells[1].textContent = item.originalName; row.cells[2].textContent = item.kind; row.cells[3].textContent = `${Math.ceil(item.sizeBytes / 1024)} KB`; row.cells[4].textContent = item.consent ? 'Yes' : 'No'; row.cells[5].textContent = item.status;
+    if (item.kind === 'CUSTOMER_PHOTO') {
+      if (item.status !== 'APPROVED' && item.consent) { const approve = document.createElement('button'); approve.type = 'button'; approve.textContent = 'Approve'; approve.addEventListener('click', () => setMediaStatus(item, 'APPROVED')); row.cells[6].append(approve); }
+      if (item.status !== 'REJECTED') { const reject = document.createElement('button'); reject.type = 'button'; reject.textContent = 'Reject'; reject.addEventListener('click', () => setMediaStatus(item, 'REJECTED')); row.cells[6].append(reject); }
+    } else if (item.kind === 'CONTENT') {
+      const replacement = document.createElement('input'); replacement.type = 'file'; replacement.accept = 'image/png,image/jpeg,image/webp,application/pdf'; replacement.hidden = true;
+      const replace = document.createElement('button'); replace.type = 'button'; replace.textContent = 'Replace'; replace.addEventListener('click', () => replacement.click());
+      replacement.addEventListener('change', async () => {
+        const file = replacement.files[0]; if (!file) return;
+        if (file.size > 10 * 1024 * 1024) { setCmsError('media-empty', new Error('Choose a replacement no larger than 10 MB.')); replacement.value = ''; return; }
+        const data = new FormData(); data.append('file', file, file.name);
+        try { await adminCall(`/api/v1/media/${encodeURIComponent(item.id)}`, { method: 'PUT', body: data }); await loadMedia(); }
+        catch (error) { setCmsError('media-empty', error); }
+      });
+      row.cells[6].append(replace, replacement);
+    }
+    const del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete'; del.addEventListener('click', async () => { if (!confirm(`Delete “${item.originalName}”? Referenced files cannot be removed.`)) return; try { await adminCall(`/api/v1/media/${encodeURIComponent(item.id)}`, { method: 'DELETE' }); await loadMedia(); } catch (error) { setCmsError('media-empty', error); } }); row.cells[6].append(del); body.append(row);
+  });
+  document.getElementById('media-empty').hidden = result.media.length > 0;
+  document.getElementById('media-count').textContent = `${result.media.length} media files`;
+}
+document.getElementById('media-refresh').addEventListener('click', () => loadMedia().catch((error) => setCmsError('media-empty', error)));
+document.getElementById('media-upload-form').addEventListener('submit', async (event) => {
+  event.preventDefault(); const form = event.currentTarget; const file = form.elements.file.files[0]; if (!file) return;
+  const status = document.getElementById('media-upload-status'); status.textContent = 'Uploading…';
+  if (file.size > 10 * 1024 * 1024) { status.textContent = 'Choose a file no larger than 10 MB.'; return; }
+  const data = new FormData(); data.append('file', file, file.name);
+  try { await adminCall('/api/v1/media', { method: 'POST', body: data }); form.reset(); status.textContent = 'Upload complete'; await loadMedia(); }
+  catch (error) { status.textContent = error.message; }
+});
 
 async function loadUsers() { const result = await adminCall('/api/v1/admin/users'); const body = document.getElementById('user-rows'); body.replaceChildren(); result.users.forEach((user) => { const row = document.createElement('tr'); row.innerHTML = '<td></td><td></td><td></td><td><select><option>ADMIN</option><option>CONTENT_MANAGER</option><option>ENQUIRY_MANAGER</option><option>REVIEW_MANAGER</option></select> <label><input type="checkbox"> Active</label> <button data-save>Save</button> <button data-delete>Delete</button></td>'; row.dataset.userId = user.id; row.cells[0].textContent = `${user.displayName} · ${user.email}`; row.cells[1].textContent = user.roles.join(', '); row.cells[2].textContent = user.active ? 'Active' : 'Inactive'; row.cells[3].querySelector('select').value = user.roles[0] || 'CONTENT_MANAGER'; row.cells[3].querySelector('input').checked = user.active; row.cells[3].querySelector('[data-save]').addEventListener('click', async () => { await adminCall(`/api/v1/admin/users/${user.id}/role`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: row.cells[3].querySelector('select').value, active: row.cells[3].querySelector('input').checked }) }); await loadUsers(); }); row.cells[3].querySelector('[data-delete]').addEventListener('click', async () => { if (!confirm(`Delete ${user.email}?`)) return; await adminCall(`/api/v1/admin/users/${user.id}`, { method: 'DELETE' }); await loadUsers(); }); body.append(row); }); }
 document.getElementById('user-new').addEventListener('click', () => document.getElementById('user-edit-dialog').showModal()); document.getElementById('user-edit-form').addEventListener('submit', async (event) => { event.preventDefault(); const form = event.currentTarget; const values = Object.fromEntries(new FormData(form)); try { await adminCall('/api/v1/admin/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) }); form.reset(); document.getElementById('user-edit-dialog').close(); await loadUsers(); } catch (e) { document.getElementById('user-edit-status').textContent = e.message; } });

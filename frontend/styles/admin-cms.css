@@ -4,6 +4,11 @@
 .admin-management table{min-width:840px}
 .admin-management td button{margin:2px;padding:6px 9px;border:1px solid #dce3ed;border-radius:5px;background:#fff;color:#35506e;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
 .admin-management td button:hover,.admin-management td button:focus{border-color:var(--orange);color:#b94719}
+.admin-media-preview{display:inline-flex;align-items:center;justify-content:center;width:64px;height:48px;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#f5f7fb}
+.admin-media-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.admin-management td:has(.admin-media-preview){min-width:82px}
+.admin-management td button+button{margin-left:3px}
+.admin-management .inbox-heading .export-button{flex:none}
 .admin-management td strong,.admin-management td small{display:block;max-width:580px;white-space:normal}
 .admin-management td small{margin-top:5px;color:var(--muted);line-height:1.45;max-height:4.4em;overflow:hidden}
 .admin-edit-dialog{width:min(760px,calc(100vw - 28px));max-height:calc(100vh - 30px);overflow:auto}
