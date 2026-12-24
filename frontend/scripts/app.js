@@ -249,7 +249,6 @@ function bind() {
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('[type="submit"]');
     const fields = new FormData(form);
-    if (String(fields.get('website') || '').trim()) return;
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const rawPhone = String(fields.get('phone') || '').replace(/[^\d+]/g, '');
     const digits = rawPhone.replace(/\D/g, '');

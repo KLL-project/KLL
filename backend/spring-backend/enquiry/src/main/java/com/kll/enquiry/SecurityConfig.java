@@ -36,7 +36,7 @@ class SecurityConfig {
   }
   @Bean SecurityFilterChain security(HttpSecurity http,JwtAuthenticationConverter converter)throws Exception {
     return http.csrf(csrf->csrf.disable()).sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(a->a.requestMatchers("/actuator/health/**","/actuator/info","/v3/api-docs/**","/swagger-ui/**").permitAll()
+        .authorizeHttpRequests(a->a.requestMatchers("/actuator/health/**","/actuator/info","/v3/api-docs/**","/swagger-ui/**","/error").permitAll()
             .requestMatchers(HttpMethod.POST,"/api/v1/enquiries").permitAll()
             .requestMatchers("/api/v1/enquiries","/api/v1/enquiries/**").hasAnyRole("ENQUIRY_MANAGER","ADMIN","SUPER_ADMIN").anyRequest().denyAll())
         .exceptionHandling(errors->errors.authenticationEntryPoint((request,response,exception)->writeError(response,401,request.getHeader("Authorization")==null?"Authentication required.":"Invalid or expired access token."))
